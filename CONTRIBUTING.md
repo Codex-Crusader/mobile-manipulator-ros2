@@ -6,7 +6,7 @@ Six people work in this repository. These rules keep the work fair and stop us f
 
 1. Work only on an issue that has the `ready` label. Assign it to yourself before you start.
 2. One issue, one branch, one pull request.
-3. Never push to `main`. Every change goes through a pull request.
+3. Never push to `main`. Every change goes through a pull request. GitHub does not block a push to `main` in a free private repository, so this rule depends on all of us.
 4. Your review buddy approves your pull request before it is merged.
 5. The pull request description says `Closes #N` and shows a screenshot or a short screen recording of the result.
 6. If you are stuck for one day, write in the issue and mention your buddy. If an issue does not move for three days, the Lead can give it to someone else.
