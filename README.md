@@ -61,18 +61,18 @@ The repository root is the colcon workspace. The packages go in `src/`.
 
 | Role | Member | Main work |
 |---|---|---|
-| Lead | to be filled | Workspace, launch files, mission node, final test, demo video |
-| Chassis | to be filled | Robot design, chassis and wheels, mounts, driving in Gazebo |
-| Arm | to be filled | Arm and gripper model, arm controllers, grasp test, report |
-| Sim | to be filled | Gazebo world, sensors, cube detector |
-| Nav | to be filled | Map, Nav2, waypoints, approach to the cube |
-| MoveIt | to be filled | MoveIt configuration, named poses, pick and place |
+| Lead | @Codex-Crusader | Workspace, driving in Gazebo, launch files, mission node, final test, demo video |
+| Chassis | @Ayankazi09 | Robot design, chassis and wheels, arm and sensor mounts, report and slides |
+| Arm | @Mandar444 | Arm and gripper model, arm controllers, grasp test |
+| Sim | @darkironman | Gazebo world, sensors, cube detector |
+| Nav | @Warrior-M13 | Map, Nav2, waypoints, approach to the cube |
+| MoveIt | @Aayushhh4518 | MoveIt configuration, named poses, pick and place |
 
-Every issue has a role label, for example `role: nav`. To see your work, filter the issues by your role label.
+Every issue has a role label, for example `role: nav`, and a milestone for its day. We finish on Friday, 18 December 2026. The day-by-day schedule is in section 7 of [docs/PLAN.md](docs/PLAN.md).
 
 ## Where to start
 
-1. Read [CONTRIBUTING.md](CONTRIBUTING.md). It explains how we work together.
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/NAMING.md](docs/NAMING.md). They explain how we work together without breaking the code of others.
 2. Install the software with [docs/SETUP.md](docs/SETUP.md), then tick the box for your role in issue #1.
 3. Open the issues, filter by your role label, and pick one that has the `ready` label.
 
@@ -81,4 +81,5 @@ Every issue has a role label, for example `role: nav`. To see your work, filter 
 - [docs/PLAN.md](docs/PLAN.md): the project plan, the design choices, the phases, and the risks.
 - [docs/SETUP.md](docs/SETUP.md): how to install Ubuntu 24.04, ROS 2 Jazzy, and Gazebo Harmonic.
 - [CONTRIBUTING.md](CONTRIBUTING.md): roles, review buddies, the branch and pull request steps, and the rules for credit.
+- [docs/NAMING.md](docs/NAMING.md): who owns which file, how to name things, and what to tell an AI agent.
 - [docs/assignment.md](docs/assignment.md): the assignment brief as text.

@@ -1,6 +1,7 @@
 # Enforces the "Blocked by" links between issues.
 # assigned: if the issue still has open prerequisites, remove the assignee and explain why.
-# closed: every issue that this one blocked, and that now has no open prerequisites, gets the `ready` label.
+# closed: every issue that this one blocked, and that now has no open prerequisites, gets the `ready` label
+#         and is assigned to the member who owns its role.
 name: Dependency guard
 
 on:
@@ -21,6 +22,15 @@ jobs:
       - uses: actions/github-script@v9
         with:
           script: |
+            // Change these names if members swap roles.
+            const owners = {
+              'role: lead': 'Codex-Crusader',
+              'role: chassis': 'Ayankazi09',
+              'role: arm': 'Mandar444',
+              'role: sim': 'darkironman',
+              'role: nav': 'Warrior-M13',
+              'role: moveit': 'Aayushhh4518',
+            };
             const { owner, repo } = context.repo;
             const issue = context.payload.issue;
             const list = (n, kind) => github.paginate(
@@ -50,8 +60,11 @@ jobs:
                 await github.rest.issues.removeLabel({ owner, repo, issue_number: next.number, name: 'blocked' })
                   .catch((e) => { if (e.status !== 404) throw e; });
                 await github.rest.issues.addLabels({ owner, repo, issue_number: next.number, labels: ['ready'] });
+                const who = next.labels.map((l) => owners[l.name]).find(Boolean);
+                // Fails for an invitee who has not accepted yet. The Lead then assigns the issue by hand.
+                if (who) await github.rest.issues.addAssignees({ owner, repo, issue_number: next.number, assignees: [who] }).catch(() => {});
                 await comment(next.number,
                   `All prerequisites are done (the last one was #${issue.number}). This issue is \`ready\`. ` +
-                  `The owner can assign it to themselves and start.`);
+                  (who ? `@${who}, you can start now.` : `The owner can assign it to themselves and start.`));
               }
             }

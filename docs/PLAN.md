@@ -74,7 +74,7 @@ Two rules that prevent most Gazebo problems:
 
 ### Names we all use
 
-Agree on these names now. If two people use different names, the parts do not connect.
+Agree on these names now. If two people use different names, the parts do not connect. [NAMING.md](NAMING.md) has the rest of the naming rules and says who owns which file.
 
 | Kind | Names |
 |---|---|
@@ -122,28 +122,36 @@ Each helper also has its own small script, so its owner can test it without the 
 
 ## 6. Roles
 
-| Role | Issues | Review buddy |
-|---|---|---|
-| Lead | #2, #20, #21, #22 | MoveIt |
-| Chassis | #3, #4, #7, #8 | Arm |
-| Arm | #5, #10, #16, #23 | Chassis |
-| Sim | #6, #9, #18 | Nav |
-| Nav | #11, #12, #13, #19 | Sim |
-| MoveIt | #14, #15, #17 | Lead |
+| Role | Member | Issues | Review buddy |
+|---|---|---|---|
+| Lead | @Codex-Crusader | #2, #8, #20, #21, #22 | MoveIt |
+| Chassis | @Ayankazi09 | #3, #4, #7, #23 | Arm |
+| Arm | @Mandar444 | #5, #10, #16 | Chassis |
+| Sim | @darkironman | #6, #9, #18 | Nav |
+| Nav | @Warrior-M13 | #11, #12, #13, #19 | Sim |
+| MoveIt | @Aayushhh4518 | #14, #15, #17 | Lead |
 
 Issue #1 (setup) belongs to everyone. Every member also writes the report section about their own issues and does one of the final test runs.
 
-## 7. Phases
+If two members want to swap roles, the Lead changes the names in this table, in the README, in CONTRIBUTING.md, and in the `owners` list at the top of the bot script in `.github/workflows/dependency-guard.yml`.
 
-Each phase is a GitHub milestone. The share of time is a guide. When we know the submission date, the Lead puts a due date on each milestone.
+## 7. Schedule: four days
 
-| Phase | Issues | Share of time | Done when |
+We finish on Friday, 18 December 2026. Each day is a GitHub milestone with a due date. An issue in a day must be merged by the end of that day.
+
+| Day | Date | Issues | Done by the end of the day |
 |---|---|---|---|
-| 1. Setup and design | #1, #2, #3 | 15% | Everyone runs Gazebo, the workspace builds, the design numbers are agreed |
-| 2. Robot model | #4, #5, #6, #7 | 20% | The full robot shows in RViz and the room opens in Gazebo |
-| 3. Robot in Gazebo | #8, #9, #10 | 20% | The robot drives, the sensors show in RViz, the arm moves |
-| 4. Skills | #11 to #19 | 30% | Each skill works alone: navigation, detection, approach, pick and place |
-| 5. Integration and submission | #20 to #23 | 15% | The full task runs from one command, the video and the report are done |
+| 0 | Monday 14 December (tonight) | #1, #2, #3 | Everyone runs Gazebo, the workspace builds, the design numbers are agreed |
+| 1 | Tuesday 15 December | #4, #5, #6, #7, #8 | The full robot drives in the room with the keyboard |
+| 2 | Wednesday 16 December | #9, #10, #11, #12, #14, #16, #18 | Sensors, arm controllers, map, Nav2, MoveIt configuration, grasp test, cube detector |
+| 3 | Thursday 17 December | #13, #15, #17, #19, #20 | Each skill works alone, and one launch file starts everything |
+| 4 | Friday 18 December | #21, #22, #23 | The full task runs, six test runs, the video, the report, and the slides |
+
+Four days is short, so we follow three extra rules:
+
+1. If the main way in section 3 does not work after 30 minutes of trying, switch to the fallback and write that in the issue.
+2. You can write the code for a blocked issue early, on your own branch. Open the pull request when the issue gets the `ready` label.
+3. Every evening, the team has a 15-minute check-in, and the Lead writes the notes in issue #24.
 
 ### Order of the issues
 
@@ -167,8 +175,9 @@ flowchart TD
   I9 --> I11["#11 Map"]
   I11 --> I12["#12 Nav2"]
   I12 --> I13["#13 Waypoints"]
-  I10 --> I14["#14 MoveIt config"]
+  I7 --> I14["#14 MoveIt config"]
   I14 --> I15["#15 MoveIt in Gazebo"]
+  I10 --> I15
   I10 --> I16["#16 Grasp test"]
   I15 --> I17["#17 Pick and place"]
   I16 --> I17
@@ -188,17 +197,18 @@ Issue #1 blocks no single issue, so one slow install does not stop the team. But
 
 The longest chain is #2, #4, #7, #8, #9, #11, #12, #13, #21, #22, #23. A delay on this chain delays the whole project. The Lead watches it most.
 
-### While you wait
+### Before your first issue opens
 
-Some roles start late because their issues depend on others. Use the wait to learn your tools with the official tutorials. Then your issue is fast when it opens.
+Some roles start later than others. Use that time to prepare, so your issue is fast when it opens.
 
-| Role | Learn this while you wait |
+| Role | Prepare this |
 |---|---|
-| Nav | Nav2 "Getting Started" with the TurtleBot3 simulation, and slam_toolbox |
-| MoveIt | MoveIt 2 "Getting Started" and the MoveIt Setup Assistant tutorial for Jazzy |
-| Sim | Gazebo Harmonic "Building your own robot" and "Sensors" tutorials, and an OpenCV color detection tutorial |
-| Arm | ros2_control basics and the gz_ros2_control demo examples |
-| Lead | ROS 2 launch files in Python, and `nav2_simple_commander` |
+| Chassis | After #7, start the report (#23): the design section with the sketches from #3 and RViz screenshots. |
+| Arm | On Day 1, read the gz_ros2_control examples and write the `<ros2_control>` block and `controllers.yaml` for #10. |
+| Sim | On Day 1, write the sensor blocks for #9. Test the HSV detector for #18 on a saved photo of a red object. |
+| Nav | On Day 1, do the Nav2 "Getting Started" tutorial. Copy `nav2_params.yaml` and write `navigation.launch.py` for #12 before the map exists. |
+| MoveIt | On Day 0 and Day 1, do the MoveIt Setup Assistant tutorial. Start #14 as soon as #7 is merged. |
+| Lead | Write `bringup.launch.py` and `mission.py` with empty helper functions, so #20 and #21 are fast. |
 
 ## 8. Risks
 
@@ -213,7 +223,7 @@ Some roles start late because their issues depend on others. Use the wait to lea
 | The laptop is too slow | Lower the camera resolution and the LiDAR rate. Close other programs. |
 | Messages from other teams appear on our topics | Set `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`, as in SETUP.md. |
 | A time error in TF or "message too old" warnings | Set `use_sim_time` to true for every node. |
-| A teammate falls behind | They tell their buddy in the issue after one day. After three days, the Lead can move the issue to someone else. |
+| A teammate falls behind | They tell their buddy in the issue after two hours of being stuck. If an issue does not move for half a day, the Lead can move it to someone else. |
 
 ## 9. What we submit
 

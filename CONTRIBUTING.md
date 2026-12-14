@@ -9,20 +9,23 @@ Six people work in this repository. These rules keep the work fair and stop us f
 3. Never push to `main`. Every change goes through a pull request. GitHub does not block a push to `main` in a free private repository, so this rule depends on all of us.
 4. Your review buddy approves your pull request before it is merged.
 5. The pull request description says `Closes #N` and shows a screenshot or a short screen recording of the result.
-6. If you are stuck for one day, write in the issue and mention your buddy. If an issue does not move for three days, the Lead can give it to someone else.
+6. Use the names in [docs/NAMING.md](docs/NAMING.md), and change only the files that your role owns. If you use an AI agent, paste the text from section 5 of that file first.
+7. If you are stuck for two hours, write in the issue and mention your buddy. If an issue does not move for half a day, the Lead can give it to someone else. We have only four days.
 
 ## Roles and buddies
 
 | Role | Member | Issues | Review buddy |
 |---|---|---|---|
-| Lead | to be filled | #2, #20, #21, #22 | MoveIt |
-| Chassis | to be filled | #3, #4, #7, #8 | Arm |
-| Arm | to be filled | #5, #10, #16, #23 | Chassis |
-| Sim | to be filled | #6, #9, #18 | Nav |
-| Nav | to be filled | #11, #12, #13, #19 | Sim |
-| MoveIt | to be filled | #14, #15, #17 | Lead |
+| Lead | @Codex-Crusader | #2, #8, #20, #21, #22 | MoveIt (@Aayushhh4518) |
+| Chassis | @Ayankazi09 | #3, #4, #7, #23 | Arm (@Mandar444) |
+| Arm | @Mandar444 | #5, #10, #16 | Chassis (@Ayankazi09) |
+| Sim | @darkironman | #6, #9, #18 | Nav (@Warrior-M13) |
+| Nav | @Warrior-M13 | #11, #12, #13, #19 | Sim (@darkironman) |
+| MoveIt | @Aayushhh4518 | #14, #15, #17 | Lead (@Codex-Crusader) |
 
-Issue #1 belongs to everyone. Your buddy reviews your pull requests, and you review theirs. If your buddy is not available for two days, any other member can review.
+Issue #1 belongs to everyone. Your buddy reviews your pull requests, and you review theirs. If your buddy does not answer within two hours, any other member can review.
+
+The day for each issue is its milestone. The schedule is in section 7 of [docs/PLAN.md](docs/PLAN.md).
 
 ## How the issues are linked
 
@@ -107,9 +110,9 @@ The work is shared so that everyone has a part to show and a part to explain in 
 - Every member does one of the six final test runs in issue #22.
 - Helping someone else does not take their credit. If you pair on an issue, write both names in the pull request.
 
-## Weekly check-in
+## Daily check-in
 
-Once a week, for 15 minutes, every member says three things: what they finished, what they do next, and where they are stuck. The Lead writes the result as a comment in issue #24, which is pinned at the top of the issue list.
+Every evening, for 15 minutes, every member says three things: what they finished, what they do next, and where they are stuck. The Lead writes the result as a comment in issue #24, which is pinned at the top of the issue list.
 
 ## Do not commit
 
