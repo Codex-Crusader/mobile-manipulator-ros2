@@ -1,0 +1,35 @@
+name: Task
+description: One piece of work for one role.
+labels: ["blocked"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What exists after this issue that did not exist before? One or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: The steps in order. Keep each step small.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Checks that anyone can test. Use "- [ ]" boxes.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: help
+    attributes:
+      label: Help
+      description: One tutorial link and any known problems.
+  - type: markdown
+    attributes:
+      value: After you create the issue, add its prerequisites under "Relationships" as "Blocked by", and add the role label. If it has no prerequisites, change the label `blocked` to `ready`.
