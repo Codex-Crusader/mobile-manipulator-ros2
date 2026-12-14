@@ -151,7 +151,8 @@ An arrow means "must be done before". The bot in this repository enforces it: se
 
 ```mermaid
 flowchart TD
-  I1["#1 Setup (everyone)"] --> I2["#2 Workspace"]
+  I1["#1 Setup (everyone)"]
+  I2["#2 Workspace"]
   I2 --> I4["#4 Chassis Xacro"]
   I3["#3 Design on paper"] --> I4
   I2 --> I5["#5 Arm Xacro"]
@@ -183,7 +184,9 @@ flowchart TD
   I22 --> I23["#23 Report and slides"]
 ```
 
-The longest chain is #1, #2, #4, #7, #8, #9, #11, #12, #13, #21, #22, #23. A delay on this chain delays the whole project. The Lead watches it most.
+Issue #1 blocks no single issue, so one slow install does not stop the team. But each member needs a working install before they start their own issues.
+
+The longest chain is #2, #4, #7, #8, #9, #11, #12, #13, #21, #22, #23. A delay on this chain delays the whole project. The Lead watches it most.
 
 ### While you wait
 

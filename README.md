@@ -73,7 +73,7 @@ Every issue has a role label, for example `role: nav`. To see your work, filter 
 ## Where to start
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md). It explains how we work together.
-2. Install the software with [docs/SETUP.md](docs/SETUP.md), then tick your name in issue #1.
+2. Install the software with [docs/SETUP.md](docs/SETUP.md), then tick the box for your role in issue #1.
 3. Open the issues, filter by your role label, and pick one that has the `ready` label.
 
 ## Documents
