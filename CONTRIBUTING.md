@@ -7,7 +7,7 @@ Six people work in this repository. These rules keep the work fair and stop us f
 1. Work only on an issue that has the `ready` label. Assign it to yourself before you start.
 2. One issue, one branch, one pull request.
 3. Never push to `main`. Every change goes through a pull request. GitHub does not block a push to `main` in a free private repository, so this rule depends on all of us.
-4. Your review buddy approves your pull request before it is merged.
+4. Your review buddy approves and merges your pull request. If your buddy is not available, the Lead does it.
 5. The pull request description says `Closes #N` and shows a screenshot or a short screen recording of the result.
 6. Use the names in [docs/NAMING.md](docs/NAMING.md), and change only the files that your role owns. If you use an AI agent, paste the text from section 5 of that file first.
 7. If you are stuck for two hours, write in the issue and mention your buddy. If an issue does not move for half a day, the Lead can give it to someone else. We have only four days.
@@ -79,7 +79,7 @@ This example is for issue #12. Change the number and the name for your issue.
 
 6. In the pull request, write `Closes #12`, add your screenshot or video, and ask your buddy for a review.
 7. If your buddy asks for changes, make them, then commit and push again. The pull request updates by itself.
-8. After the approval, merge with "Squash and merge". GitHub then closes the issue.
+8. Do not merge your own pull request. After the approval, your buddy merges it with "Squash and merge". If your buddy is not available, the Lead merges it. GitHub then closes the issue.
 
 If `git pull` or the merge shows a conflict that you do not understand, stop and ask in the issue. Do not delete other people's work to make the conflict go away.
 
@@ -91,7 +91,7 @@ When your buddy asks for a review:
 2. Build it with `colcon build --symlink-install`. The build must pass.
 3. Run the steps in the "How to test" part of the pull request. The result must match the screenshot or the video.
 4. Make sure that the pull request has no `build/`, `install/`, or `log/` folders.
-5. Approve, or write what is wrong in a comment.
+5. Approve and merge with "Squash and merge", or write what is wrong in a comment.
 
 ## Done means
 
