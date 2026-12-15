@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>mm_navigation</name>
+  <version>0.0.1</version>
+  <description>The map, the Nav2 configuration, and the navigation launch files.</description>
+  <maintainer email="132352169+Codex-Crusader@users.noreply.github.com">Codex-Crusader</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
