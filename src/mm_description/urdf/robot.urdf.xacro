@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mm_robot">
+
+  <!-- Shared inertia macros -->
+  <xacro:include filename="$(find mm_description)/urdf/inertia.xacro"/>
+
+  <!-- Mobile base: base_footprint, base_link, and four wheels -->
+  <xacro:include filename="$(find mm_description)/urdf/chassis.xacro"/>
+
+</robot>
