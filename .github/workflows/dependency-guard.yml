@@ -1,5 +1,6 @@
 # Enforces the "Blocked by" links between issues.
 # assigned: if the issue still has open prerequisites, remove the assignee and explain why.
+#           An assignment by the Lead stays, so the Lead can show each member their next task early.
 # closed: every issue that this one blocked, and that now has no open prerequisites, gets the `ready` label
 #         and is assigned to the member who owns its role.
 name: Dependency guard
@@ -42,6 +43,8 @@ jobs:
               github.rest.issues.createComment({ owner, repo, issue_number: n, body });
 
             if (context.payload.action === 'assigned') {
+              // The Lead may assign a blocked issue ahead of time, so each member sees their next task.
+              if (context.payload.sender.login === owners['role: lead']) return;
               const open = await openBlockers(issue.number);
               if (open.length === 0) return;
               const who = context.payload.assignee.login;
