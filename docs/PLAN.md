@@ -133,7 +133,7 @@ Each helper also has its own small script, so its owner can test it without the 
 
 Issue #1 (setup) belongs to everyone. Every member also writes the report section about their own issues and does one of the final test runs.
 
-If two members want to swap roles, the Lead changes the names in this table, in the README, in CONTRIBUTING.md, and in the `owners` list at the top of the bot script in `.github/workflows/dependency-guard.yml`.
+If two members want to swap roles, the Lead changes the names in this table, in the README, and in CONTRIBUTING.md, and reassigns their issues.
 
 ## 7. Schedule: four days
 
@@ -155,7 +155,7 @@ Four days is short, so we follow three extra rules:
 
 ### Order of the issues
 
-An arrow means "must be complete before". See [CONTRIBUTING.md](../CONTRIBUTING.md).
+An arrow means "must be complete before". The same order is in the mindmap in [README.md](../README.md#prerequisites-of-each-issue).
 
 ```mermaid
 flowchart TD

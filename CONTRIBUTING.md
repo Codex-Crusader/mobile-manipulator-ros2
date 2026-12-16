@@ -31,8 +31,8 @@ The day for each issue is its milestone. The schedule is in section 7 of [docs/P
 
 Most issues depend on other issues. For example, the robot cannot drive in Gazebo (#8) before the robot model exists (#7).
 
-- Each issue lists its prerequisites under "Relationships" in the right sidebar, as "Blocked by". The note in each issue repeats this list.
-- When the last prerequisite of an issue is closed, a bot adds the `ready` label, assigns the owner, and writes a comment in the issue.
+- The mindmap in [README.md](README.md#prerequisites-of-each-issue) shows the prerequisites of every issue. The note in each issue repeats them.
+- When you close an issue, tell the owners of the issues that need it, in their issues.
 - While you wait, you can prepare your code on your own branch with the shared names and stand-ins from section 6 of [docs/NAMING.md](docs/NAMING.md).
 
 To see your work, open the Issues tab and filter by your role label, for example `label:"role: nav"`.
