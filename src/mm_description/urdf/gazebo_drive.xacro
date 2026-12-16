@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<!-- Gazebo drive for the four wheels. Include this after chassis.xacro:
-     it uses the chassis properties wheel_radius and wheel_separation. -->
+<!-- Gazebo drive for the four wheels. Include this after dimensions.xacro:
+     it uses the properties wheel_radius and wheel_separation. -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <gazebo>

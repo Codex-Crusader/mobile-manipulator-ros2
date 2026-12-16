@@ -78,7 +78,7 @@ Agree on these names now. If two people use different names, the parts do not co
 
 | Kind | Names |
 |---|---|
-| Frames | `base_footprint`, `base_link`, `lidar_link`, `camera_link`, `imu_link`, `gripper_link` |
+| Frames | `map`, `odom`, `base_footprint`, `base_link`, `lidar_link`, `camera_link`, `imu_link`, `gripper_link` |
 | Wheel joints | `front_left_wheel_joint`, `front_right_wheel_joint`, `rear_left_wheel_joint`, `rear_right_wheel_joint` |
 | Arm joints | `turret_joint`, `shoulder_joint`, `elbow_joint`, `wrist_joint` |
 | Finger joints | `left_finger_joint`, `right_finger_joint` |
