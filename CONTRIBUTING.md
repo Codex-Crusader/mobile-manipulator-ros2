@@ -4,7 +4,7 @@ Six people work in this repository. These rules keep the work fair and stop us f
 
 ## The rules
 
-1. Work only on an issue that has the `ready` label. Assign it to yourself before you start.
+1. Assign an issue to yourself before you start. You can start any issue of your role at any time.
 2. One issue, one branch, one pull request.
 3. Never push to `main`. Every change goes through a pull request. GitHub does not block a push to `main` in a free private repository, so this rule depends on all of us.
 4. Your review buddy approves and merges your pull request. If your buddy is not available, the Lead does it.
@@ -31,12 +31,11 @@ The day for each issue is its milestone. The schedule is in section 7 of [docs/P
 
 Most issues depend on other issues. For example, the robot cannot drive in Gazebo (#8) before the robot model exists (#7).
 
-- Each issue lists its prerequisites under "Relationships" in the right sidebar, as "Blocked by".
-- An issue with open prerequisites has the `blocked` label. An issue that you can start has the `ready` label.
-- When the last prerequisite of an issue is closed, a bot changes `blocked` to `ready` and writes a comment in the issue.
-- If you assign yourself to a blocked issue, the bot removes you and writes which issues are still open.
+- Each issue lists its prerequisites under "Relationships" in the right sidebar, as "Blocked by". This list shows the order. It does not stop you from working on the issue.
+- When the last prerequisite of an issue is closed, a bot adds the `ready` label, assigns the owner, and writes a comment in the issue.
+- If you start before the prerequisites are done, use stand-in values for the parts that are missing, and write them in your pull request.
 
-To see your next work, open the Issues tab and filter by your role label and the `ready` label, for example `label:"role: nav" label:ready`.
+To see your work, open the Issues tab and filter by your role label, for example `label:"role: nav"`.
 
 ## Steps for one issue
 
