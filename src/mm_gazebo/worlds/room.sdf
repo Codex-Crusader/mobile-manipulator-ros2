@@ -8,16 +8,16 @@
   Coordinates use the center of the room as (0, 0).
 
   Layout:
-    Pickup table:  (-1.8,  1.8)
-    Red cube:      (-1.8,  1.8)
-    Pickup zone:   (-1.8,  1.8)
-    Dropoff zone:  ( 1.8,  1.8)
-    Obstacle 1:    ( 0.0, -0.2)
-    Obstacle 2:    ( 1.5, -1.5)
-    Robot home:    (-2.0, -2.0)
+    Pickup table:       (-1.8,  1.8)
+    Red cube:           (-1.8,  1.8)
+    Pickup zone:        (-1.8,  1.8)
+    Dropoff zone:       ( 1.8,  1.8)
+    Obstacle 1:         ( 0.0, -1.0)
+    Obstacle 2:         ( 1.8, -1.5)
+    Robot home marker:  (-2.0, -2.0)
 
+  Actual robot spawn remains (0.0, 0.0) in sim.launch.py.
   All four walls are continuous.
-  Robot spawning is handled separately.
 -->
 
 <sdf version="1.9">
@@ -339,11 +339,11 @@
       </link>
     </model>
 
-    <!-- OBSTACLE 1: CENTER -->
+    <!-- OBSTACLE 1: LOWER CENTER -->
 
     <model name="obstacle_1">
       <static>true</static>
-      <pose>0 -0.2 0.25 0 0 0</pose>
+      <pose>0 -1.0 0.25 0 0 0</pose>
       <link name="link">
 
         <collision name="collision">
@@ -369,7 +369,7 @@
 
     <model name="obstacle_2">
       <static>true</static>
-      <pose>1.5 -1.5 0.25 0 0 0</pose>
+      <pose>1.8 -1.5 0.25 0 0 0</pose>
       <link name="link">
 
         <collision name="collision">
