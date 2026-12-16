@@ -150,12 +150,12 @@ We finish on Friday, 18 December 2026. Each day is a GitHub milestone with a due
 Four days is short, so we follow three extra rules:
 
 1. If the main way in section 3 does not work after 30 minutes of trying, switch to the fallback and write that in the issue.
-2. You can write the code for a blocked issue early, on your own branch. Open the pull request when the issue gets the `ready` label.
+2. You can work on any issue at any time, also before its prerequisites are done.
 3. Every evening, the team has a 15-minute check-in, and the Lead writes the notes in issue #24.
 
 ### Order of the issues
 
-An arrow means "must be done before". The bot in this repository enforces it: see [CONTRIBUTING.md](../CONTRIBUTING.md).
+An arrow means "comes before". It shows the order, but nothing stops you from starting early: see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ```mermaid
 flowchart TD

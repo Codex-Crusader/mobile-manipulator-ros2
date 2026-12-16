@@ -74,7 +74,7 @@ Every issue has a role label, for example `role: nav`, and a milestone for its d
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/NAMING.md](docs/NAMING.md). They explain how we work together without breaking the code of others.
 2. Install the software with [docs/SETUP.md](docs/SETUP.md), then tick the box for your role in issue #1.
-3. Open the issues, filter by your role label, and pick one that has the `ready` label.
+3. Open the issues, filter by your role label, and pick one.
 
 ## Documents
 
