@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!-- The sizes of the robot, in meters and kilograms. Every Xacro file uses these names,
+     so the parts fit together even before chassis.xacro exists.
+     The values are the starting numbers from docs/PLAN.md section 4. chassis_z and
+     column_x are starting guesses by the Lead. Issue #3 can change any value. Never rename a property here, because other files use the names.
+     base_link is at the center of the chassis box. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="chassis_length" value="0.50"/>
+  <xacro:property name="chassis_width" value="0.40"/>
+  <xacro:property name="chassis_height" value="0.15"/>
+  <xacro:property name="chassis_mass" value="10.0"/>
+  <!-- Height of base_link above base_footprint (the ground). -->
+  <xacro:property name="chassis_z" value="0.12"/>
+
+  <xacro:property name="wheel_radius" value="0.08"/>
+  <xacro:property name="wheel_width" value="0.05"/>
+  <xacro:property name="wheel_mass" value="0.5"/>
+  <!-- Front axle to rear axle. -->
+  <xacro:property name="wheel_base" value="0.30"/>
+  <!-- Left wheel center to right wheel center. -->
+  <xacro:property name="wheel_separation" value="0.45"/>
+
+  <!-- The arm column stands on the rear half of the chassis top. The arm mounts on its top. -->
+  <xacro:property name="column_size" value="0.08"/>
+  <xacro:property name="column_height" value="0.25"/>
+  <xacro:property name="column_mass" value="1.0"/>
+  <xacro:property name="column_x" value="-0.125"/>
+
+  <xacro:property name="cube_size" value="0.04"/>
+  <xacro:property name="table_height" value="0.30"/>
+
+</robot>
