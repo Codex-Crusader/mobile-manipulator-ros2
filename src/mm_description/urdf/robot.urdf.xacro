@@ -1,6 +1,9 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mm_robot">
 
+  <!-- Shared robot dimensions -->
+  <xacro:include filename="$(find mm_description)/urdf/dimensions.xacro"/>
+
   <!-- Shared inertia macros -->
   <xacro:include filename="$(find mm_description)/urdf/inertia.xacro"/>
 
