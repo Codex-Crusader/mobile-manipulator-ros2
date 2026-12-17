@@ -21,6 +21,7 @@ setup(
     license='Apache-2.0',
     entry_points={
         'console_scripts': [
+            'pick_place_test = mm_mission.pick_place_test:main',
         ],
     },
 )
