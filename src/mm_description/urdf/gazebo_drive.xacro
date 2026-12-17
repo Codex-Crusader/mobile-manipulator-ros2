@@ -10,6 +10,8 @@
       <left_joint>rear_left_wheel_joint</left_joint>
       <right_joint>front_right_wheel_joint</right_joint>
       <right_joint>rear_right_wheel_joint</right_joint>
+      <!-- Skidding wheels turn the robot less than wheels on an axle. A drive separation 1.11 times
+           the real one (0.50 m) makes the turn and /odom match the robot in Gazebo (tested in #8). -->
       <wheel_separation>${wheel_separation * 1.11}</wheel_separation>
       <wheel_radius>${wheel_radius}</wheel_radius>
       <odom_publish_frequency>50</odom_publish_frequency>
@@ -22,6 +24,8 @@
 
     <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
       <topic>joint_states</topic>
+      <!-- Without this, Gazebo publishes at every 1 ms step (1000 a second). -->
+      <update_rate>50</update_rate>
       <joint_name>front_left_wheel_joint</joint_name>
       <joint_name>front_right_wheel_joint</joint_name>
       <joint_name>rear_left_wheel_joint</joint_name>
@@ -31,8 +35,9 @@
 
   <!-- Wheel friction for skid steering. When the robot turns on the spot, the wheels must slide
        sideways. fdir1 is the wheel axle (the cylinder axis), so mu1 is the sideways friction and
-       mu2 the friction in the rolling direction. Without the low mu1 the robot turns much less
-       than /odom says. -->
+       mu2 the friction in the rolling direction. With full sideways friction the robot turned
+       only 132 of 183 degrees. Do not go much lower than 0.1: at 0.02 the robot slides outward
+       in curves at the keyboard speeds. -->
   <xacro:macro name="wheel_friction" params="link">
     <gazebo reference="${link}">
       <mu1>0.1</mu1>
