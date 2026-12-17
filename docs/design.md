@@ -49,6 +49,27 @@ All lengths are in meters (m) and all masses are in kilograms (kg).
 - `6.0 m × 6.0 m` indoor room with walls, pickup table (`0.30 m` high) holding the `0.04 m` red cube, drop-off zone, home start position, and two box obstacles (`obstacle_1`, `obstacle_2`).
 - Coordinates implemented in `src/mm_gazebo/worlds/room.sdf` centered at `(0, 0)` with robot starting at `(0, 0)` facing `+X`.
 
+The sketch shows the first plan. The room in Gazebo is different in two points:
+
+- Home is at the center of the room, `(0, 0)`, not in the bottom-left corner. The robot spawns there (`sim.launch.py`).
+- The walls have no door.
+
+The room in Gazebo, seen from above (`+X` to the right, `+Y` up):
+
+![Room in Gazebo, top view](images/room-layout-gazebo.png)
+
+Positions in `room.sdf` (`#6`, `#38`, `#39`). Nav uses home, the table, and the drop-off zone for `places.yaml` (`#12`, `#19`).
+
+| Object | Gazebo model | Center `(x, y)` in m | Size in m | Notes |
+|---|---|---|---|---|
+| Home | `home_zone` | `(0.0, 0.0)` | `1.3` × `1.3` square | Blue lines on the floor, no collision. The robot spawns here. |
+| Pickup table | `table` | `(-1.8, 1.8)` | `0.5` × `0.5` × `0.3` (H) | |
+| Red cube | `red_cube` | `(-1.8, 1.8)` | `0.04` cube | On the table, center at `z = 0.32` |
+| Pickup zone | `pickup_zone` | `(-1.8, 1.8)` | `1.3` × `1.3` square | Yellow lines on the floor, no collision |
+| Drop-off zone | `dropoff_zone` | `(1.8, 1.8)` | `1.2` × `1.2` | Green, flat, no collision |
+| Obstacle 1 | `obstacle_1` | `(0.0, -1.0)` | `1.6` × `0.6` × `0.5` (H) | `0.45 m` from the robot at home |
+| Obstacle 2 | `obstacle_2` | `(1.8, -1.5)` | `0.8` × `0.8` × `0.5` (H) | |
+
 ## 4. Camera-to-Cube Grasp Distance (`#19`)
 
 ![Camera-to-cube geometry sketch](images/design-camera-cube.png)
