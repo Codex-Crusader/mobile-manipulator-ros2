@@ -244,6 +244,7 @@
     </link>
 
     <!-- Parallel gripper fingers (no mimic joint; both move outward on positive command) -->
+    <!-- Right finger frame is turned 180 deg about z. Gazebo does not drive a prismatic joint with a negative axis. -->
     <!-- Finger command convention: 0.0 = closed, 0.03 = open; increasing position opens the gripper. -->
     <joint name="left_finger_joint" type="prismatic">
       <parent link="gripper_palm_link"/>
@@ -278,8 +279,8 @@
     <joint name="right_finger_joint" type="prismatic">
       <parent link="gripper_palm_link"/>
       <child link="right_finger_link"/>
-      <origin xyz="0 0 ${gripper_palm_length}" rpy="0 0 0"/>
-      <axis xyz="0 -1 0"/>
+      <origin xyz="0 0 ${gripper_palm_length}" rpy="0 0 ${pi}"/>
+      <axis xyz="0 1 0"/>
       <limit lower="0.0" upper="${gripper_finger_travel}" effort="10.0" velocity="0.2"/>
       <dynamics damping="0.2" friction="0.05"/>
     </joint>
@@ -301,7 +302,7 @@
 
     <link name="right_finger_link">
       <visual>
-        <origin xyz="0 ${-(gripper_finger_width / 2.0 + 0.001)} ${gripper_finger_length / 2.0}" rpy="0 0 0"/>
+        <origin xyz="0 ${gripper_finger_width / 2.0 + 0.001} ${gripper_finger_length / 2.0}" rpy="0 0 0"/>
         <geometry>
           <box size="${gripper_finger_thickness} ${gripper_finger_width} ${gripper_finger_length}"/>
         </geometry>
@@ -310,13 +311,13 @@
         </material>
       </visual>
       <collision>
-        <origin xyz="0 ${-(gripper_finger_width / 2.0 + 0.001)} ${gripper_finger_length / 2.0}" rpy="0 0 0"/>
+        <origin xyz="0 ${gripper_finger_width / 2.0 + 0.001} ${gripper_finger_length / 2.0}" rpy="0 0 0"/>
         <geometry>
           <box size="${gripper_finger_thickness} ${gripper_finger_width} ${gripper_finger_length}"/>
         </geometry>
       </collision>
       <xacro:arm_box_inertia m="${gripper_finger_mass}" x="${gripper_finger_thickness}" y="${gripper_finger_width}" z="${gripper_finger_length}">
-        <origin xyz="0 ${-(gripper_finger_width / 2.0 + 0.001)} ${gripper_finger_length / 2.0}" rpy="0 0 0"/>
+        <origin xyz="0 ${gripper_finger_width / 2.0 + 0.001} ${gripper_finger_length / 2.0}" rpy="0 0 0"/>
       </xacro:arm_box_inertia>
     </link>
 
