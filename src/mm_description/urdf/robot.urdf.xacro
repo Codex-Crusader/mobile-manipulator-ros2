@@ -10,4 +10,7 @@
   <!-- Mobile base: base_footprint, base_link, and four wheels -->
   <xacro:include filename="$(find mm_description)/urdf/chassis.xacro"/>
 
+  <!-- Gazebo drive and wheel joint states (Lead, #8). Needs wheel_radius and wheel_separation. -->
+  <xacro:include filename="$(find mm_description)/urdf/gazebo_drive.xacro"/>
+
 </robot>
