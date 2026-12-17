@@ -78,7 +78,7 @@ Agree on these names now. If two people use different names, the parts do not co
 
 | Kind | Names |
 |---|---|
-| Frames | `base_footprint`, `base_link`, `lidar_link`, `camera_link`, `imu_link`, `gripper_link` |
+| Frames | `map`, `odom`, `base_footprint`, `base_link`, `lidar_link`, `camera_link`, `imu_link`, `gripper_link` |
 | Wheel joints | `front_left_wheel_joint`, `front_right_wheel_joint`, `rear_left_wheel_joint`, `rear_right_wheel_joint` |
 | Arm joints | `turret_joint`, `shoulder_joint`, `elbow_joint`, `wrist_joint` |
 | Finger joints | `left_finger_joint`, `right_finger_joint` |
@@ -133,7 +133,7 @@ Each helper also has its own small script, so its owner can test it without the 
 
 Issue #1 (setup) belongs to everyone. Every member also writes the report section about their own issues and does one of the final test runs.
 
-If two members want to swap roles, the Lead changes the names in this table, in the README, in CONTRIBUTING.md, and in the `owners` list at the top of the bot script in `.github/workflows/dependency-guard.yml`.
+If two members want to swap roles, the Lead changes the names in this table, in the README, and in CONTRIBUTING.md, and reassigns their issues.
 
 ## 7. Schedule: four days
 
@@ -150,12 +150,12 @@ We finish on Friday, 18 December 2026. Each day is a GitHub milestone with a due
 Four days is short, so we follow three extra rules:
 
 1. If the main way in section 3 does not work after 30 minutes of trying, switch to the fallback and write that in the issue.
-2. You can write the code for a blocked issue early, on your own branch. Open the pull request when the issue gets the `ready` label.
+2. Do an issue only when the issues in its note are complete. While you wait, you can prepare your code on your own branch (section 6 of [NAMING.md](NAMING.md)).
 3. Every evening, the team has a 15-minute check-in, and the Lead writes the notes in issue #24.
 
 ### Order of the issues
 
-An arrow means "must be done before". The bot in this repository enforces it: see [CONTRIBUTING.md](../CONTRIBUTING.md).
+An arrow means "must be complete before". The same order is in the mindmap in [README.md](../README.md#prerequisites-of-each-issue).
 
 ```mermaid
 flowchart TD

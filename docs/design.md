@@ -1,0 +1,99 @@
+# Robot and Room Design
+
+This document records the dimensions, masses, sensor heights, grasp distance, arm pose angles, and sketches for issue #3. These numbers drive the Xacro models (`#4`, `#5`, `#7`), Gazebo world (`#6`), MoveIt configuration (`#14`), and camera approach (`#19`).
+
+## 1. Dimensions and Masses
+
+All lengths are in meters (m) and all masses are in kilograms (kg).
+
+| Part | Shape | Size / Dimensions | Mass | Position / Notes |
+|---|---|---|---|---|
+| Chassis (`base_link`) | Box | `0.50` (L) × `0.40` (W) × `0.15` (H) | `10.0` | Centered at `z = 0.125` above `base_footprint` (`0.05` ground clearance) |
+| Wheels (4×) | Cylinder | Radius `0.08`, width `0.05` | `0.5` each | Wheelbase `0.30` (X), wheel separation `0.45` (Y), axle at `z = 0.08` |
+| Arm column | Box | `0.08` × `0.08` × `0.25` (H) | `1.0` | Mounted on the chassis top |
+| Arm base flange | Cylinder | Radius `0.045`, height `0.02` | `0.2` | Fixed on top of the arm column |
+| Turret (`turret_link`) | Cylinder | Radius `0.04`, height `0.06` | `0.3` | Rotates around Z (`turret_joint`) |
+| Upper arm (`upper_arm_link`) | Box | `0.05` × `0.05` × `0.25` (L) | `0.5` | Pitches around Y (`shoulder_joint`) |
+| Forearm (`forearm_link`) | Box | `0.04` × `0.04` × `0.20` (L) | `0.4` | Pitches around Y (`elbow_joint`) |
+| Wrist (`wrist_link`) | Box | `0.035` × `0.035` × `0.04` (L) | `0.08` | Pitches around Y (`wrist_joint`) |
+| Gripper palm | Box | `0.03` × `0.08` × `0.02` | `0.08` | Fixed to `wrist_link` |
+| Gripper fingers (2×) | Box | `0.02` × `0.01` × `0.04` each | `0.02` each | Prismatic travel `0.03` each (`0.06` total opening) |
+| 2D LiDAR (`lidar_link`) | Cylinder | Small cylinder on front mast / chassis top | `0.2` | Front `230°` scan coverage (`-115°` to `+115°`), clear of arm column |
+| RGB-D camera (`camera_link`) | Box | Small camera module | `0.1` | Optical center at `0.60` above floor, facing forward (`+X`), tilted slightly down |
+| IMU (`imu_link`) | Box | Small module | `0.01` | Mounted inside chassis center |
+| Red cube (`red_cube`) | Box | `0.04` × `0.04` × `0.04` | `0.05` | Placed on top of the pickup table (center at `z = 0.32`) |
+| Pickup table (`table`) | Box | `0.50` × `0.50` × `0.30` (H) | Static | Table top at `z = 0.30` |
+
+## 2. Robot Sketches
+
+### Side Elevation
+
+![Robot side elevation sketch](images/design-side-view.png)
+
+- Wheel radius `0.08 m`, axle spacing `0.30 m`, chassis `0.50 m × 0.15 m`.
+- Camera optical center at `0.60 m` above the floor (`base_footprint`), with the 2D LiDAR above it.
+- Upper arm `L1 = 0.25 m`, forearm `L2 = 0.20 m`, plus wrist and 2-finger gripper.
+
+### Top View
+
+![Robot top view sketch](images/design-top-view.png)
+
+- Chassis footprint `0.50 m × 0.40 m`.
+- Four wheels (`R = 0.08 m`, `W = 0.05 m`) with `0.30 m` axle spacing and `0.45 m` wheel track (extending outside the `0.40 m` chassis width).
+- **Orientation note for implementation (`#7`, `#9`):** In the URDF (`+X` forward), the `230°` LiDAR scan and the RGB-D camera both face **forward (`+X`)** toward the pickup table and cube so the rear arm column stays outside the LiDAR scan.
+
+## 3. Room Layout
+
+![Room top-view sketch](images/design-room-layout.png)
+
+- `6.0 m × 6.0 m` indoor room with walls, pickup table (`0.30 m` high) holding the `0.04 m` red cube, drop-off zone, home start position, and two box obstacles (`obstacle_1`, `obstacle_2`).
+- Coordinates implemented in `src/mm_gazebo/worlds/room.sdf` centered at `(0, 0)` with robot starting at `(0, 0)` facing `+X`.
+
+The sketch shows the first plan. The room in Gazebo is different in two points:
+
+- Home is at the center of the room, `(0, 0)`, not in the bottom-left corner. The robot spawns there (`sim.launch.py`).
+- The walls have no door.
+
+The room in Gazebo, seen from above (`+X` to the right, `+Y` up):
+
+![Room in Gazebo, top view](images/room-layout-gazebo.png)
+
+Positions in `room.sdf` (`#6`, `#38`, `#39`). Nav uses home, the table, and the drop-off zone for `places.yaml` (`#12`, `#19`).
+
+| Object | Gazebo model | Center `(x, y)` in m | Size in m | Notes |
+|---|---|---|---|---|
+| Home | `home_zone` | `(0.0, 0.0)` | `1.3` × `1.3` square | Blue lines on the floor, no collision. The robot spawns here. |
+| Pickup table | `table` | `(-1.8, 1.8)` | `0.5` × `0.5` × `0.3` (H) | |
+| Red cube | `red_cube` | `(-1.8, 1.8)` | `0.04` cube | On the table, center at `z = 0.32` |
+| Pickup zone | `pickup_zone` | `(-1.8, 1.8)` | `1.3` × `1.3` square | Yellow lines on the floor, no collision |
+| Drop-off zone | `dropoff_zone` | `(1.8, 1.8)` | `1.2` × `1.2` | Green, flat, no collision |
+| Obstacle 1 | `obstacle_1` | `(0.0, -1.0)` | `1.6` × `0.6` × `0.5` (H) | `0.45 m` from the robot at home |
+| Obstacle 2 | `obstacle_2` | `(1.8, -1.5)` | `0.8` × `0.8` × `0.5` (H) | |
+
+## 4. Camera-to-Cube Grasp Distance (`#19`)
+
+![Camera-to-cube geometry sketch](images/design-camera-cube.png)
+
+- Camera optical center height above floor: `0.60 m`
+- Cube center height above floor: `0.30 m (table) + 0.02 m (half cube) = 0.32 m`
+- Vertical offset: `h = 0.60 - 0.32 = 0.28 m`
+- Target horizontal camera-to-cube distance at final stop (within the `0.53 m` shoulder-to-fingertip reach): `d = 0.35 m`
+- **Direct grasp distance (camera to cube):** `sqrt(0.35^2 + 0.28^2) = 0.45 m`
+
+*(Issue `#19` uses `0.45 m` as the starting grasp-distance target and tunes it in Gazebo if the camera mount X-offset changes in `#7`.)*
+
+## 5. Arm Named Poses (`#14`)
+
+![Arm named pose configurations and joint angle table](images/design-arm-poses.png)
+
+Joint angles in radians from the sketch:
+
+| Joint | `home` | `ready` | `grasp` | `carry` | `place` |
+|---|---:|---:|---:|---:|---:|
+| `turret_joint` | `0.00` | `0.00` | `0.00` | `0.00` | `0.00` |
+| `shoulder_joint` | `0.00` | `-0.35` | `-0.80` | `-0.50` | `-0.35` |
+| `elbow_joint` | `0.00` | `0.70` | `1.20` | `1.00` | `0.90` |
+| `wrist_joint` | `0.00` | `0.00` | `-0.30` | `0.00` | `0.10` |
+| Gripper state | `closed` | `open` | `open` → `closed` | `closed` | `open` |
+
+> **Sign note for Arm (`@Mandar444`) and MoveIt (`@Aayushhh4518`):** In `src/mm_description/urdf/arm.xacro`, `shoulder_joint`, `elbow_joint`, and `wrist_joint` rotate around `+Y` where positive angles pitch forward (`+X`). When configuring MoveIt named poses in `#14`, verify the `shoulder_joint` sign (`+` vs `-`) in RViz/MoveIt Setup Assistant against the arm's actual forward reach.
