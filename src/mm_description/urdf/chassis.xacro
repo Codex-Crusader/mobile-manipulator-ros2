@@ -1,11 +1,12 @@
+<?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <!-- Chassis dimensions and masses are defined in dimensions.xacro. -->
+  <!-- Chassis dimensions and masses are defined in dimensions.xacro (docs/PLAN.md section 4). -->
 
-  <!-- Derived wheel Z offset -->
+  <!-- Derived Z offset so the bottom of each wheel sits at base_footprint (z = 0). -->
   <xacro:property name="wheel_z_offset" value="${wheel_radius - chassis_z}"/>
 
-  <!-- Virtual footprint frame -->
+  <!-- Virtual footprint frame on the floor -->
   <link name="base_footprint"/>
 
   <joint name="base_joint" type="fixed">
@@ -14,7 +15,7 @@
     <origin xyz="0 0 ${chassis_z}" rpy="0 0 0"/>
   </joint>
 
-  <!-- Main chassis body -->
+  <!-- Main chassis body, centered at base_link -->
   <link name="base_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -36,7 +37,7 @@
     </xacro:box_inertia>
   </link>
 
-  <!-- Arm column mounted on rear half of chassis -->
+  <!-- Arm column on the front half of the chassis top (column_x in dimensions.xacro) -->
   <joint name="arm_column_joint" type="fixed">
     <parent link="base_link"/>
     <child link="arm_column_link"/>
@@ -64,7 +65,7 @@
     </xacro:box_inertia>
   </link>
 
-  <!-- Wheel macro -->
+  <!-- Wheel macro: x_reflect (+1 front, -1 rear), y_reflect (+1 left, -1 right) -->
   <xacro:macro name="wheel" params="prefix x_reflect y_reflect">
     <joint name="${prefix}_wheel_joint" type="continuous">
       <parent link="base_link"/>
@@ -97,9 +98,9 @@
   </xacro:macro>
 
   <!-- Four drive wheels -->
-  <xacro:wheel prefix="front_left" x_reflect="1" y_reflect="1"/>
-  <xacro:wheel prefix="front_right" x_reflect="1" y_reflect="-1"/>
-  <xacro:wheel prefix="rear_left" x_reflect="-1" y_reflect="1"/>
-  <xacro:wheel prefix="rear_right" x_reflect="-1" y_reflect="-1"/>
+  <xacro:wheel prefix="front_left"  x_reflect="1"  y_reflect="1"/>
+  <xacro:wheel prefix="front_right" x_reflect="1"  y_reflect="-1"/>
+  <xacro:wheel prefix="rear_left"   x_reflect="-1" y_reflect="1"/>
+  <xacro:wheel prefix="rear_right"  x_reflect="-1" y_reflect="-1"/>
 
 </robot>

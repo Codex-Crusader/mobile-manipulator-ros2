@@ -10,7 +10,7 @@ All lengths are in meters (m) and all masses are in kilograms (kg).
 |---|---|---|---|---|
 | Chassis (`base_link`) | Box | `0.50` (L) × `0.40` (W) × `0.15` (H) | `10.0` | Centered at `z = 0.125` above `base_footprint` (`0.05` ground clearance) |
 | Wheels (4×) | Cylinder | Radius `0.08`, width `0.05` | `0.5` each | Wheelbase `0.30` (X), wheel separation `0.45` (Y), axle at `z = 0.08` |
-| Arm column | Box | `0.08` × `0.08` × `0.25` (H) | `1.0` | Mounted on the chassis top |
+| Arm column | Box | `0.08` × `0.08` × `0.25` (H) | `1.0` | On the chassis top at `x = 0.10` from `base_link` (front half), so the arm reaches the cube (`#7`) |
 | Arm base flange | Cylinder | Radius `0.045`, height `0.02` | `0.2` | Fixed on top of the arm column |
 | Turret (`turret_link`) | Cylinder | Radius `0.04`, height `0.06` | `0.3` | Rotates around Z (`turret_joint`) |
 | Upper arm (`upper_arm_link`) | Box | `0.05` × `0.05` × `0.25` (L) | `0.5` | Pitches around Y (`shoulder_joint`) |
@@ -18,8 +18,8 @@ All lengths are in meters (m) and all masses are in kilograms (kg).
 | Wrist (`wrist_link`) | Box | `0.035` × `0.035` × `0.04` (L) | `0.08` | Pitches around Y (`wrist_joint`) |
 | Gripper palm | Box | `0.03` × `0.08` × `0.02` | `0.08` | Fixed to `wrist_link` |
 | Gripper fingers (2×) | Box | `0.02` × `0.01` × `0.04` each | `0.02` each | Prismatic travel `0.03` each (`0.06` total opening) |
-| 2D LiDAR (`lidar_link`) | Cylinder | Small cylinder on front mast / chassis top | `0.2` | Front `230°` scan coverage (`-115°` to `+115°`), clear of arm column |
-| RGB-D camera (`camera_link`) | Box | Small camera module | `0.1` | Optical center at `0.60` above floor, facing forward (`+X`), tilted slightly down |
+| 2D LiDAR (`lidar_link`) | Cylinder | Radius `0.035`, height `0.04` | `0.2` | On the chassis top at `x = 0.20`, `0.215` above the floor, below the table top (`0.30`) and the boxes (`0.50`). Front `230°` scan coverage (`-115°` to `+115°`), clear of arm column |
+| RGB-D camera (`camera_link`) | Box | `0.03` × `0.06` × `0.03` | `0.1` | On the front of the arm column, on the center line, at `x = 0.155` and `0.415` above the floor, facing forward (`+X`), tilted `0.35` rad down |
 | IMU (`imu_link`) | Box | Small module | `0.01` | Mounted inside chassis center |
 | Red cube (`red_cube`) | Box | `0.04` × `0.04` × `0.04` | `0.05` | Placed on top of the pickup table (center at `z = 0.32`) |
 | Pickup table (`table`) | Box | `0.50` × `0.50` × `0.30` (H) | Static | Table top at `z = 0.30` |
@@ -31,7 +31,7 @@ All lengths are in meters (m) and all masses are in kilograms (kg).
 ![Robot side elevation sketch](images/design-side-view.png)
 
 - Wheel radius `0.08 m`, axle spacing `0.30 m`, chassis `0.50 m × 0.15 m`.
-- Camera optical center at `0.60 m` above the floor (`base_footprint`), with the 2D LiDAR above it.
+- The sketch shows the first plan: camera at `0.60 m` with the 2D LiDAR above it. In `#7` the camera moved to the front of the arm column (`0.415 m`) and the LiDAR to the chassis top (`0.215 m`). Section 1 has the final values.
 - Upper arm `L1 = 0.25 m`, forearm `L2 = 0.20 m`, plus wrist and 2-finger gripper.
 
 ### Top View
@@ -74,13 +74,15 @@ Positions in `room.sdf` (`#6`, `#38`, `#39`). Nav uses home, the table, and the 
 
 ![Camera-to-cube geometry sketch](images/design-camera-cube.png)
 
-- Camera optical center height above floor: `0.60 m`
-- Cube center height above floor: `0.30 m (table) + 0.02 m (half cube) = 0.32 m`
-- Vertical offset: `h = 0.60 - 0.32 = 0.28 m`
-- Target horizontal camera-to-cube distance at final stop (within the `0.53 m` shoulder-to-fingertip reach): `d = 0.35 m`
-- **Direct grasp distance (camera to cube):** `sqrt(0.35^2 + 0.28^2) = 0.45 m`
+The sketch shows the first plan (camera at `0.60 m`). These are the values after `#7`:
 
-*(Issue `#19` uses `0.45 m` as the starting grasp-distance target and tunes it in Gazebo if the camera mount X-offset changes in `#7`.)*
+- Camera height above floor: `0.415 m`, at `x = 0.155` from `base_link`
+- Cube center height above floor: `0.30 m (table) + 0.02 m (half cube) = 0.32 m`
+- Vertical offset: `h = 0.415 - 0.32 = 0.095 m`
+- Cube position at the final stop: `x = 0.45 m` in front of `base_link` (the arm reaches a cube from `0.35` to `0.50 m`). So the horizontal camera-to-cube distance is `d = 0.45 - 0.155 = 0.295 m`.
+- **Direct grasp distance (camera to cube, the depth value):** `sqrt(0.295^2 + 0.095^2) = 0.31 m`
+
+*(Issue `#19` uses `0.31 m` as the starting grasp-distance target and tunes it in Gazebo.)*
 
 ## 5. Arm Named Poses (`#14`)
 
@@ -95,5 +97,7 @@ Joint angles in radians from the sketch:
 | `elbow_joint` | `0.00` | `0.70` | `1.20` | `1.00` | `0.90` |
 | `wrist_joint` | `0.00` | `0.00` | `-0.30` | `0.00` | `0.10` |
 | Gripper state | `closed` | `open` | `open` → `closed` | `closed` | `open` |
+
+> **Sign check (`#7`):** positive `shoulder_joint` and `elbow_joint` angles pitch the arm forward. With the negative shoulder angles in the table above, the arm swings backward and the gripper stays above `0.9 m`. A top-down grasp of the cube at `x = 0.45` (gripper at `z = 0.32`) is `turret 0.00`, `shoulder 1.39`, `elbow 1.21`, `wrist 0.55`. MoveIt (`#14`) sets the final poses.
 
 > **Sign note for Arm (`@Mandar444`) and MoveIt (`@Aayushhh4518`):** In `src/mm_description/urdf/arm.xacro`, `shoulder_joint`, `elbow_joint`, and `wrist_joint` rotate around `+Y` where positive angles pitch forward (`+X`). When configuring MoveIt named poses in `#14`, verify the `shoulder_joint` sign (`+` vs `-`) in RViz/MoveIt Setup Assistant against the arm's actual forward reach.
