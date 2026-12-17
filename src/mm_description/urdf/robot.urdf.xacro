@@ -82,6 +82,9 @@
     </xacro:cylinder_inertia>
   </link>
 
+  <!-- Gazebo LiDAR, RGB-D camera and IMU on lidar_link, camera_link and imu_link (Sim, #9) -->
+  <xacro:include filename="$(find mm_description)/urdf/sensors.xacro"/>
+
   <!-- IMU at the chassis center -->
   <joint name="imu_joint" type="fixed">
     <parent link="base_link"/>
