@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mm_robot">
+
+  <!-- Shared robot dimensions -->
+  <xacro:include filename="$(find mm_description)/urdf/dimensions.xacro"/>
+
+  <!-- Shared inertia macros -->
+  <xacro:include filename="$(find mm_description)/urdf/inertia.xacro"/>
+
+  <!-- Mobile base: base_footprint, base_link, arm column, and four wheels -->
+  <xacro:include filename="$(find mm_description)/urdf/chassis.xacro"/>
+
+  <!-- Gazebo drive and wheel joint states (Lead, #8). Needs wheel_radius and wheel_separation. -->
+  <xacro:include filename="$(find mm_description)/urdf/gazebo_drive.xacro"/>
+
+  <!-- Arm and gripper on top of the arm column -->
+  <xacro:include filename="$(find mm_description)/urdf/arm.xacro"/>
+  <xacro:arm parent="arm_column_link">
+    <origin xyz="0 0 ${column_height}" rpy="0 0 0"/>
+  </xacro:arm>
+
+  <!-- Arm and gripper controllers in Gazebo (Arm, #10) -->
+  <xacro:include filename="$(find mm_description)/urdf/ros2_control.xacro"/>
+
+  <!-- Sensor sizes and positions (#7). sensors.xacro (#9) adds the Gazebo sensors on these links. -->
+  <xacro:property name="camera_depth" value="0.03"/>
+  <!-- Looks down at the cube on the table at the grasp distance -->
+  <xacro:property name="camera_pitch" value="0.35"/>
+  <xacro:property name="lidar_x" value="0.20"/>
+  <xacro:property name="lidar_radius" value="0.035"/>
+  <xacro:property name="lidar_height" value="0.04"/>
+
+  <!-- RGB-D camera on the front of the column, on the center line, tilted down -->
+  <joint name="camera_joint" type="fixed">
+    <parent link="arm_column_link"/>
+    <child link="camera_link"/>
+    <origin xyz="${column_size / 2.0 + camera_depth / 2.0} 0 ${column_height - 0.03}" rpy="0 ${camera_pitch} 0"/>
+  </joint>
+
+  <link name="camera_link">
+    <visual>
+      <geometry>
+        <box size="${camera_depth} 0.06 0.03"/>
+      </geometry>
+      <material name="camera_black">
+        <color rgba="0.08 0.08 0.08 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="${camera_depth} 0.06 0.03"/>
+      </geometry>
+    </collision>
+    <xacro:box_inertia m="0.1" x="${camera_depth}" y="0.06" z="0.03">
+      <origin xyz="0 0 0"/>
+    </xacro:box_inertia>
+  </link>
+
+  <!-- 2D LiDAR on the front of the chassis top, below the table top, so it sees the table and the boxes -->
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="${lidar_x} 0 ${chassis_height / 2.0 + lidar_height / 2.0}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="lidar_link">
+    <visual>
+      <geometry>
+        <cylinder radius="${lidar_radius}" length="${lidar_height}"/>
+      </geometry>
+      <material name="lidar_black">
+        <color rgba="0.12 0.12 0.12 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="${lidar_radius}" length="${lidar_height}"/>
+      </geometry>
+    </collision>
+    <xacro:cylinder_inertia m="0.2" r="${lidar_radius}" h="${lidar_height}">
+      <origin xyz="0 0 0"/>
+    </xacro:cylinder_inertia>
+  </link>
+
+  <!-- IMU at the chassis center -->
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="imu_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.03 0.015"/>
+      </geometry>
+      <material name="imu_green">
+        <color rgba="0.1 0.65 0.2 1"/>
+      </material>
+    </visual>
+    <xacro:box_inertia m="0.01" x="0.03" y="0.03" z="0.015">
+      <origin xyz="0 0 0"/>
+    </xacro:box_inertia>
+  </link>
+
+</robot>

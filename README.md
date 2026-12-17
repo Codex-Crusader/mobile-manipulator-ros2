@@ -74,7 +74,69 @@ Every issue has a role label, for example `role: nav`, and a milestone for its d
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/NAMING.md](docs/NAMING.md). They explain how we work together without breaking the code of others.
 2. Install the software with [docs/SETUP.md](docs/SETUP.md), then tick the box for your role in issue #1.
-3. Open the issues, filter by your role label, and pick one that has the `ready` label.
+3. Open the issues, filter by your role label, and pick one whose prerequisites in the map below are complete.
+
+## Prerequisites of each issue
+
+Each issue says which issues must be complete before you do it. The same list is in a note in the issue. You can always prepare your code early on your own branch (section 6 of [docs/NAMING.md](docs/NAMING.md)).
+
+```mermaid
+mindmap
+  root((Issues))
+    Everyone
+      #1 Setup of Ubuntu, ROS 2, Gazebo
+        needs nothing
+    Lead
+      #2 Colcon workspace
+        needs nothing
+      #8 Spawn and drive in Gazebo
+        needs #6 and #7
+      #20 One launch file
+        needs #12 and #15
+      #21 Mission node
+        needs #13, #17, #19 and #20
+      #22 Final test runs and video
+        needs #21
+    Chassis
+      #3 Robot design on paper
+        needs nothing
+      #4 Chassis and wheels in Xacro
+        needs #2 and #3
+      #7 Arm and sensors on the chassis
+        needs #4 and #5
+      #23 Report and slides
+        needs #22
+    Arm
+      #5 Arm and gripper in Xacro
+        needs #2 and #3
+      #10 Arm control with ros2_control
+        needs #8
+      #16 Grasp test
+        needs #10
+    Sim
+      #6 Gazebo room
+        needs #2
+      #9 LiDAR, camera and IMU
+        needs #8
+      #18 Red cube detector
+        needs #9
+    Nav
+      #11 Map with slam_toolbox
+        needs #9
+      #12 Nav2 on the saved map
+        needs #11
+      #13 Waypoint script
+        needs #12
+      #19 Approach the cube
+        needs #18
+    MoveIt
+      #14 MoveIt configuration
+        needs #7
+      #15 Arm in Gazebo with MoveIt
+        needs #10 and #14
+      #17 Pick and place script
+        needs #15 and #16
+```
 
 ## Documents
 

@@ -1,6 +1,5 @@
 name: Task
 description: One piece of work for one role.
-labels: ["blocked"]
 body:
   - type: textarea
     id: goal
@@ -32,4 +31,4 @@ body:
       description: One tutorial link and any known problems.
   - type: markdown
     attributes:
-      value: After you create the issue, add its prerequisites under "Relationships" as "Blocked by", and add the role label. If it has no prerequisites, change the label `blocked` to `ready`.
+      value: After you create the issue, add the role label, write its prerequisites in a note, and add it to the mindmap in README.md.

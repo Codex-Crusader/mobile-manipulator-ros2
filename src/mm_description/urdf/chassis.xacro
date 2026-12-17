@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Chassis dimensions and masses are defined in dimensions.xacro (docs/PLAN.md section 4). -->
+
+  <!-- Derived Z offset so the bottom of each wheel sits at base_footprint (z = 0). -->
+  <xacro:property name="wheel_z_offset" value="${wheel_radius - chassis_z}"/>
+
+  <!-- Virtual footprint frame on the floor -->
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${chassis_z}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Main chassis body, centered at base_link -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+      <material name="chassis_blue">
+        <color rgba="0.15 0.35 0.65 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+    </collision>
+    <xacro:box_inertia m="${chassis_mass}" x="${chassis_length}" y="${chassis_width}" z="${chassis_height}">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:box_inertia>
+  </link>
+
+  <!-- Arm column on the front half of the chassis top (column_x in dimensions.xacro) -->
+  <joint name="arm_column_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm_column_link"/>
+    <origin xyz="${column_x} 0 ${chassis_height / 2.0}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="arm_column_link">
+    <visual>
+      <origin xyz="0 0 ${column_height / 2.0}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${column_size} ${column_size} ${column_height}"/>
+      </geometry>
+      <material name="column_grey">
+        <color rgba="0.35 0.35 0.38 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${column_height / 2.0}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${column_size} ${column_size} ${column_height}"/>
+      </geometry>
+    </collision>
+    <xacro:box_inertia m="${column_mass}" x="${column_size}" y="${column_size}" z="${column_height}">
+      <origin xyz="0 0 ${column_height / 2.0}" rpy="0 0 0"/>
+    </xacro:box_inertia>
+  </link>
+
+  <!-- Wheel macro: x_reflect (+1 front, -1 rear), y_reflect (+1 left, -1 right) -->
+  <xacro:macro name="wheel" params="prefix x_reflect y_reflect">
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${prefix}_wheel_link"/>
+      <origin xyz="${x_reflect * wheel_base / 2.0} ${y_reflect * wheel_separation / 2.0} ${wheel_z_offset}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.1" friction="0.1"/>
+    </joint>
+
+    <link name="${prefix}_wheel_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi / 2.0} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+        <material name="wheel_black">
+          <color rgba="0.15 0.15 0.15 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi / 2.0} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </collision>
+      <xacro:cylinder_inertia m="${wheel_mass}" r="${wheel_radius}" h="${wheel_width}">
+        <origin xyz="0 0 0" rpy="${pi / 2.0} 0 0"/>
+      </xacro:cylinder_inertia>
+    </link>
+  </xacro:macro>
+
+  <!-- Four drive wheels -->
+  <xacro:wheel prefix="front_left"  x_reflect="1"  y_reflect="1"/>
+  <xacro:wheel prefix="front_right" x_reflect="1"  y_reflect="-1"/>
+  <xacro:wheel prefix="rear_left"   x_reflect="-1" y_reflect="1"/>
+  <xacro:wheel prefix="rear_right"  x_reflect="-1" y_reflect="-1"/>
+
+</robot>
