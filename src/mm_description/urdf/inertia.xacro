@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Inertia macro for a solid box of mass m and dimensions x, y, z (meters). -->
+  <xacro:macro name="box_inertia" params="m x y z *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${m}"/>
+      <inertia
+        ixx="${m * (y * y + z * z) / 12.0}"
+        ixy="0.0" ixz="0.0"
+        iyy="${m * (x * x + z * z) / 12.0}"
+        iyz="0.0"
+        izz="${m * (x * x + y * y) / 12.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Inertia macro for a solid cylinder of mass m, radius r, and length h (aligned along Z). -->
+  <xacro:macro name="cylinder_inertia" params="m r h *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${m}"/>
+      <inertia
+        ixx="${m * (3.0 * r * r + h * h) / 12.0}"
+        ixy="0.0" ixz="0.0"
+        iyy="${m * (3.0 * r * r + h * h) / 12.0}"
+        iyz="0.0"
+        izz="${0.5 * m * r * r}"/>
+    </inertial>
+  </xacro:macro>
+
+</robot>
