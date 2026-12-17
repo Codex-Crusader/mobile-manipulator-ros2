@@ -22,7 +22,7 @@ def generate_launch_description():
     spawn_robot = Node(
         package='ros_gz_sim',
         executable='create',
-        arguments=['-topic', 'robot_description', '-name', 'mm_robot', '-x', '0', '-y', '0', '-z', '0.02'],
+        arguments=['-topic', 'robot_description', '-name', 'mm_robot', '-x', '-1.8', '-y', '-1.8', '-z', '0.02','-Y','1.5708'],
         parameters=[{'use_sim_time': True}],
     )
 
