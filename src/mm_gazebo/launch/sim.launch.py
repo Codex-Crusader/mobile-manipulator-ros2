@@ -4,7 +4,8 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import IncludeLaunchDescription, RegisterEventHandler
+from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command
 from launch_ros.actions import Node
@@ -18,6 +19,21 @@ def generate_launch_description():
     # value_type=str stops ROS from reading the URDF text as YAML.
     robot_description = ParameterValue(Command(['xacro ', model]), value_type=str)
 
+    spawn_robot = Node(
+        package='ros_gz_sim',
+        executable='create',
+        arguments=['-topic', 'robot_description', '-name', 'mm_robot', '-x', '0', '-y', '0', '-z', '0.02'],
+        parameters=[{'use_sim_time': True}],
+    )
+
+    # Arm controllers (#10). Start them after the robot exists in Gazebo.
+    spawn_controllers = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=['joint_state_broadcaster', 'arm_controller', 'gripper_controller'],
+        parameters=[{'use_sim_time': True}],
+    )
+
     return LaunchDescription([
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(gazebo, 'launch', 'world.launch.py')),
@@ -28,12 +44,8 @@ def generate_launch_description():
             parameters=[{'robot_description': robot_description, 'use_sim_time': True}],
         ),
         # Home is 0, 0, facing +x. The small z lift stops the wheels from starting inside the floor.
-        Node(
-            package='ros_gz_sim',
-            executable='create',
-            arguments=['-topic', 'robot_description', '-name', 'mm_robot', '-x', '0', '-y', '0', '-z', '0.02'],
-            parameters=[{'use_sim_time': True}],
-        ),
+        spawn_robot,
+        RegisterEventHandler(OnProcessExit(target_action=spawn_robot, on_exit=[spawn_controllers])),
         Node(
             package='ros_gz_bridge',
             executable='parameter_bridge',

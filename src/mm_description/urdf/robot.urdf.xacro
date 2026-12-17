@@ -19,6 +19,9 @@
     <origin xyz="0 0 ${column_height}" rpy="0 0 0"/>
   </xacro:arm>
 
+  <!-- Arm and gripper controllers in Gazebo (Arm, #10) -->
+  <xacro:include filename="$(find mm_description)/urdf/ros2_control.xacro"/>
+
   <!-- Sensor sizes and positions (#7). sensors.xacro (#9) adds the Gazebo sensors on these links. -->
   <xacro:property name="camera_depth" value="0.03"/>
   <!-- Looks down at the cube on the table at the grasp distance -->
