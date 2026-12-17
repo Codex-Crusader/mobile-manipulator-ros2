@@ -21,11 +21,12 @@
   <!-- Left wheel center to right wheel center. -->
   <xacro:property name="wheel_separation" value="0.45"/>
 
-  <!-- The arm column stands on the rear half of the chassis top. The arm mounts on its top. -->
+  <!-- The arm column stands on the front half of the chassis top, so the arm reaches a cube
+       0.35 to 0.50 m in front of base_link (#7). The arm mounts on its top. -->
   <xacro:property name="column_size" value="0.08"/>
   <xacro:property name="column_height" value="0.25"/>
   <xacro:property name="column_mass" value="1.0"/>
-  <xacro:property name="column_x" value="-0.125"/>
+  <xacro:property name="column_x" value="0.10"/>
 
   <xacro:property name="cube_size" value="0.04"/>
   <xacro:property name="table_height" value="0.30"/>
