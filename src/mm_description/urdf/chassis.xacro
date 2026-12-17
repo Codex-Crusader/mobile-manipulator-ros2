@@ -37,6 +37,34 @@
     </xacro:box_inertia>
   </link>
 
+  <!-- Arm column on the front half of the chassis top (column_x in dimensions.xacro) -->
+  <joint name="arm_column_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm_column_link"/>
+    <origin xyz="${column_x} 0 ${chassis_height / 2.0}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="arm_column_link">
+    <visual>
+      <origin xyz="0 0 ${column_height / 2.0}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${column_size} ${column_size} ${column_height}"/>
+      </geometry>
+      <material name="column_grey">
+        <color rgba="0.35 0.35 0.38 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${column_height / 2.0}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${column_size} ${column_size} ${column_height}"/>
+      </geometry>
+    </collision>
+    <xacro:box_inertia m="${column_mass}" x="${column_size}" y="${column_size}" z="${column_height}">
+      <origin xyz="0 0 ${column_height / 2.0}" rpy="0 0 0"/>
+    </xacro:box_inertia>
+  </link>
+
   <!-- Wheel macro: x_reflect (+1 front, -1 rear), y_reflect (+1 left, -1 right) -->
   <xacro:macro name="wheel" params="prefix x_reflect y_reflect">
     <joint name="${prefix}_wheel_joint" type="continuous">
