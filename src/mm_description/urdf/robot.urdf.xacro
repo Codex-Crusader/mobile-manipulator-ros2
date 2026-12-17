@@ -7,7 +7,15 @@
   <!-- Shared inertia macros -->
   <xacro:include filename="$(find mm_description)/urdf/inertia.xacro"/>
 
-  <!-- Mobile base: base_footprint, base_link, and four wheels -->
+  <!-- Mobile chassis, base and four wheels -->
   <xacro:include filename="$(find mm_description)/urdf/chassis.xacro"/>
+
+  <!-- Robotic arm and gripper -->
+  <xacro:include filename="$(find mm_description)/urdf/arm.xacro"/>
+
+  <!-- Mount arm on top of the chassis column -->
+  <xacro:arm parent="arm_column_link">
+    <origin xyz="0 0 ${column_height}" rpy="0 0 0"/>
+  </xacro:arm>
 
 </robot>
