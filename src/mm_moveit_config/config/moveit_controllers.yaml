@@ -24,3 +24,9 @@ moveit_simple_controller_manager:
     joints:
       - left_finger_joint
       - right_finger_joint
+
+# MoveIt measures an arm move with the wall clock, but the controllers use simulation time.
+# On a busy laptop Gazebo is slower than real time, so MoveIt must wait longer.
+trajectory_execution:
+  allowed_execution_duration_scaling: 4.0
+  allowed_goal_duration_margin: 5.0
