@@ -3,6 +3,7 @@ set -e
 
 echo "=== ROS 2 & Gazebo Environment Check ==="
 echo "ROS_DISTRO:   ${ROS_DISTRO:-NOT SET}"
+echo "The next four variables are for WSL2 only. On Linux, NOT SET is correct."
 echo "GZ_IP:        ${GZ_IP:-NOT SET}"
 echo "GZ_PARTITION: ${GZ_PARTITION:-NOT SET}"
 echo "LIBGL_ALWAYS_SOFTWARE: ${LIBGL_ALWAYS_SOFTWARE:-NOT SET}"

@@ -18,7 +18,7 @@ Only the owner changes a file. If you need a change in someone else's file, writ
 | Arm | `mm_description/urdf/arm.xacro`, `mm_description/urdf/arm_test.urdf.xacro`, `mm_description/urdf/ros2_control.xacro`, `mm_description/config/controllers.yaml` |
 | Sim | `mm_gazebo/worlds/room.sdf`, `mm_gazebo/launch/world.launch.py`, `mm_description/urdf/sensors.xacro`, `mm_mission/mm_mission/cube_detector.py` |
 | Nav | everything in `mm_navigation/`, `mm_mission/mm_mission/navigation.py`, `mm_mission/mm_mission/approach.py`, `mm_mission/mm_mission/go_to_places.py`, `mm_mission/mm_mission/approach_test.py` |
-| MoveIt | everything in `mm_moveit_config/`, `mm_mission/mm_mission/arm.py`, `mm_mission/mm_mission/pick_place_test.py`, `mm_mission/launch/pick_place_test.launch.py` |
+| MoveIt | everything in `mm_moveit_config/`, `mm_mission/mm_mission/arm.py`, `mm_mission/mm_mission/pick_place_test.py`, `mm_mission/launch/pick_place_test.launch.py`, `scripts/check_env.sh` and `docs/moveit_guide.md` (not in `src/`) |
 
 ### Shared files
 
