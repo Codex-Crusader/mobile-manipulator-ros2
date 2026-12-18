@@ -70,6 +70,10 @@ Positions in `room.sdf` (`#6`, `#38`, `#39`). Nav uses home, the table, and the 
 | Obstacle 1 | `obstacle_1` | `(0.0, -1.0)` | `1.6` × `0.6` × `0.5` (H) | `0.45 m` from the robot at home |
 | Obstacle 2 | `obstacle_2` | `(1.8, -1.5)` | `0.8` × `0.8` × `0.5` (H) | |
 
+The map of the room from slam_toolbox (`#11`, `src/mm_navigation/maps/room.yaml`). The robot started at home, so the map uses the same coordinates as the table above:
+
+![Saved map of the room](images/room-map.png)
+
 ## 4. Camera-to-Cube Grasp Distance (`#19`)
 
 ![Camera-to-cube geometry sketch](images/design-camera-cube.png)
