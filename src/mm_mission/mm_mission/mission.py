@@ -9,6 +9,10 @@ from mm_mission.arm import end_program, make_robot, pick, place
 from mm_mission.navigation import go_to, make_navigator
 import rclpy
 
+# The robot turns around a point in front of its center, so its body swings up to 0.6 m forward.
+# It must move back from the cube before it turns, or it pushes the cube away.
+CUBE_CLEARANCE_M = 0.5
+
 
 def run_steps(node, steps):
     """Run the steps in order. Stop at the first step that returns False.
@@ -40,6 +44,7 @@ def main(args=None):
         ('back away from the table', lambda: back_away(navigator)),
         ('drive to the drop-off zone', lambda: go_to(navigator, names.PLACE_DROPOFF)),
         ('put down the cube', lambda: place(robot)),
+        ('back away from the cube', lambda: back_away(navigator, CUBE_CLEARANCE_M)),
         ('drive home', lambda: go_to(navigator, names.PLACE_HOME)),
     ]
     end_program(run_steps(navigator, steps))

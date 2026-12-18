@@ -101,7 +101,7 @@ The arm has only four joints, so it cannot reach each position with each angle. 
 
 ## 7. Mission
 
-The mission node does seven steps in order. Each step returns `True` or `False`. If a step fails, the mission prints the name of the step and stops.
+The mission node does eight steps in order. Each step returns `True` or `False`. If a step fails, the mission prints the name of the step and stops.
 
 1. Drive to the pickup table.
 2. Approach the cube.
@@ -109,7 +109,8 @@ The mission node does seven steps in order. Each step returns `True` or `False`.
 4. Back away from the table.
 5. Drive to the drop-off zone.
 6. Put down the cube.
-7. Drive home.
+7. Back away from the cube.
+8. Drive home.
 
 Two commands run the whole task:
 
@@ -126,6 +127,8 @@ ros2 run mm_mission mission
 
 We did six final runs of the full mission. 5 of 6 runs succeeded. One run stopped before the first step, because the program waited forever for a lost answer of a ROS service. We fixed this (pull request #61). After the fix, 2 of 2 more runs and the run of the demo video succeeded. One mission takes 77 to 87 s. In each successful run, the cube was inside the drop-off zone and the robot was in the home zone.
 
+In these runs, the robot pushed the cube about 37 cm when it turned away from it, but the cube stayed in the zone. We added a step: the robot backs away from the cube before it turns. After this fix, 5 of 5 runs succeeded, and the cube did not move after the release.
+
 The table of all runs and the tests of each part are in [results.md](results.md).
 
 ## 9. Problems and what we learned
@@ -140,10 +143,12 @@ The table of all runs and the tests of each part are in [results.md](results.md)
 | Arm movements stopped with a time error on a busy laptop | MoveIt uses the wall clock, and Gazebo was slower than real time | MoveIt waits longer |
 | The approach and the drive back stopped immediately | The node had an old clock value, or no clock value | These steps wait for a new clock message first |
 | The mission sometimes waited forever at the start | The answer of a ROS service got lost, and the program had no time limit | The program repeats the call until there is an answer: 24 of 24 starts work |
+| The robot pushed the cube away after it put the cube down | The robot turns around a point in front of its center, so its body swings forward | The robot drives back 0.5 m before it turns: the cube moved 37 cm before, and 0 cm now |
 | The position in the map is wrong by 0.05 to 0.3 m after a drive | The robot turns around a point in front of its center, and the odometry does not see this | Not solved. The camera corrects the position at the table |
 
 What we learned:
 
+- Check the whole behavior, not only the end result. Our check said "the cube is in the zone", but the video showed that the robot pushed it.
 - Test each part alone first. When the full mission failed, we knew that the fault was in the connection between two parts.
 - Agree on names and sizes before the work starts.
 - Simulation time is a frequent cause of faults. Each node must use it.
