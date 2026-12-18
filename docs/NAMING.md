@@ -13,7 +13,7 @@ Only the owner changes a file. If you need a change in someone else's file, writ
 
 | Role | Owns these files (all in `src/`) |
 |---|---|
-| Lead | `mm_mission/test/test_names.py`, `mm_mission/launch/bringup.launch.py`, `mm_mission/mm_mission/mission.py`, `mm_description/launch/display.launch.py`, `mm_description/urdf/gazebo_drive.xacro`, `mm_gazebo/launch/sim.launch.py`, `mm_gazebo/config/bridge.yaml`, every `package.xml` and `CMakeLists.txt` |
+| Lead | `mm_mission/test/test_names.py`, `mm_mission/launch/bringup.launch.py`, `mm_mission/mm_mission/mission.py`, `mm_description/launch/display.launch.py`, `mm_description/urdf/gazebo_drive.xacro`, `mm_gazebo/launch/sim.launch.py`, `mm_gazebo/config/bridge.yaml`, every `package.xml` and `CMakeLists.txt`, `README.md` in `src/` and in each package |
 | Chassis | `mm_description/urdf/robot.urdf.xacro`, `mm_description/urdf/chassis.xacro`, `mm_description/urdf/inertia.xacro`, `mm_description/rviz/`, `docs/design.md`, the report |
 | Arm | `mm_description/urdf/arm.xacro`, `mm_description/urdf/arm_test.urdf.xacro`, `mm_description/urdf/ros2_control.xacro`, `mm_description/config/controllers.yaml` |
 | Sim | `mm_gazebo/worlds/room.sdf`, `mm_gazebo/launch/world.launch.py`, `mm_description/urdf/sensors.xacro`, `mm_mission/mm_mission/cube_detector.py` |
