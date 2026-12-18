@@ -4,7 +4,7 @@ Issue #22. All six runs are from 18 December 2026, on the laptop of the Lead (@C
 
 The plan was one run by each member on their own laptop. There was no time for this on the last day. A member who does a run adds a row to the table "Runs by other members".
 
-The demo video is one full run: [mobile-manipulator-demo.mp4](https://github.com/Codex-Crusader/mobile-manipulator-ros2/releases/download/v1.0/mobile-manipulator-demo.mp4).
+The demo video is one full run: [mobile-manipulator-demo.mp4](https://github.com/Codex-Crusader/mobile-manipulator-ros2/releases/download/v1.1/mobile-manipulator-demo.mp4).
 
 ## Six runs of the full mission
 
@@ -25,6 +25,22 @@ After the fix of run 6 (pull request #61):
 | 8 | 10:42 | 17 s | 77 s | 7 of 7 | 1.55, 1.53 | 0.16 m | Success |
 
 We did six final runs of the full mission. 5 of 6 runs succeeded. One run stopped before the first step, because the program waited forever for a lost answer of a ROS service. We fixed this (pull request #61). After the fix, 2 of 2 more runs and the run of the demo video succeeded. One mission takes 77 to 87 s. In each successful run, the cube was inside the drop-off zone and the robot was in the home zone. The drop-off zone covers x and y from 1.2 to 2.4 m. The home zone covers 0.65 m on each side of the start position. The positions are the real positions in Gazebo.
+
+### The cube was pushed, and the fix
+
+In runs 1 to 8, the robot pushed the cube about 37 cm when it turned away from it. The cube stayed inside the drop-off zone, so the check above did not show this fault. We saw it in the first demo video, and we measured it in one more run with the old code.
+
+The robot turns around a point in front of its center, so its body swings over the place in front of it. Now the mission has one more step: the robot drives straight back 0.5 m before it turns. These five runs are with the fix:
+
+| Run | Steps 1 to 8 | Steps done | Cube (x, y) at the end | Cube pushed after the release | Robot distance from home | Result |
+|---|---|---|---|---|---|---|
+| 9 | 94 s | 8 of 8 | 1.55, 1.96 | 0 cm | 0.12 m | Success |
+| 10 | 114 s | 8 of 8 | 1.54, 1.95 | 0 cm | 0.12 m | Success |
+| 11 | 99 s | 8 of 8 | 1.49, 1.93 | 0 cm | 0.11 m | Success |
+| 12 | 98 s | 8 of 8 | 1.53, 1.96 | 0 cm | 0.27 m | Success |
+| 13 | 93 s | 8 of 8 | 1.53, 1.91 | 0 cm | 0.14 m | Success |
+
+Run 10 is the run in the demo video. Two simulations ran at the same time in these tests.
 
 ## Runs by other members
 

@@ -49,7 +49,7 @@ The reasons for each choice, and what we do if a choice fails, are in [docs/PLAN
 
 ## Demo video and results
 
-- [Demo video](https://github.com/Codex-Crusader/mobile-manipulator-ros2/releases/download/v1.0/mobile-manipulator-demo.mp4): one full run, 2 minutes
+- [Demo video](https://github.com/Codex-Crusader/mobile-manipulator-ros2/releases/download/v1.1/mobile-manipulator-demo.mp4): one full run, 2 minutes
 - [Results of the test runs](docs/results.md)
 - [Report](docs/report.md)
 
