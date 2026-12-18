@@ -43,7 +43,31 @@ We design the chassis, the arm column, and the sensor mounts ourselves. For whee
 
 The reasons for each choice, and what we do if a choice fails, are in [docs/PLAN.md](docs/PLAN.md).
 
-## Planned packages
+## Run the full task
+
+Install the software with [docs/SETUP.md](docs/SETUP.md). Then build the workspace:
+
+```bash
+colcon build --symlink-install
+source install/setup.bash
+```
+
+Start Gazebo, Nav2, MoveIt, RViz, and the cube detector with one command. Wait about 20 seconds, until the terminal shows `Managed nodes are active` two times:
+
+```bash
+ros2 launch mm_mission bringup.launch.py
+```
+
+Run the mission in a second terminal:
+
+```bash
+source install/setup.bash
+ros2 run mm_mission mission
+```
+
+In RViz, "2D Goal Pose" sends the robot to a position. The small arrow at the left edge shows the MotionPlanning panel of MoveIt. If Nav2 does not start, stop the launch file with Ctrl+C and start it again.
+
+## Packages
 
 The repository root is the colcon workspace. The packages go in `src/`.
 

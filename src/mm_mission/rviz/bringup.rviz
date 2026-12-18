@@ -1,0 +1,81 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Enabled: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Map
+      Name: Global costmap
+      Enabled: true
+      Alpha: 0.3
+      Color Scheme: costmap
+      Topic:
+        Value: /global_costmap/costmap
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Path
+      Name: Nav2 plan
+      Enabled: true
+      Color: 25; 160; 40
+      Line Style: Billboards
+      Line Width: 0.03
+      Topic:
+        Value: /plan
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR
+      Enabled: true
+      Color Transformer: FlatColor
+      Color: 230; 40; 40
+      Size (m): 0.04
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/Image
+      Name: Camera
+      Enabled: true
+      Topic:
+        Value: /camera/image
+        Reliability Policy: Best Effort
+    - Class: moveit_rviz_plugin/MotionPlanning
+      Name: MotionPlanning
+      Enabled: true
+      Planning Scene Topic: monitored_planning_scene
+      Robot Description: robot_description
+      Planned Path:
+        Loop Animation: false
+        Show Robot Visual: false
+        Trajectory Topic: display_planned_path
+      Planning Request:
+        Planning Group: arm
+        Query Goal State: false
+        Query Start State: false
+      Scene Robot:
+        Robot Alpha: 1
+  Global Options:
+    Fixed Frame: map
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Value: /goal_pose
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Distance: 8
+      Pitch: 1.0
+      Yaw: 4.71
+      Target Frame: map
+      Focal Point: {X: 0, Y: 0, Z: 0}
+Window Geometry:
+  Height: 900
+  Width: 1400
+  # The map fills the window. Click the small arrow at the left edge to show the MotionPlanning panel.
+  Hide Left Dock: true
