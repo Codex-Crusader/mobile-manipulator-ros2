@@ -16,7 +16,7 @@ Select the planning group and goal state, then click **Plan & Execute**:
 - **gripper:** `open`, `closed`
 
 ## Launching Side by Side (WSL2)
-Ensure these environment variables are set:
+On WSL2, set these environment variables in both terminals. Do not set them on Linux: on a laptop with an NVIDIA card, `LIBGL_ALWAYS_SOFTWARE=1` can crash Gazebo.
 
     export GZ_IP=127.0.0.1
     export GZ_PARTITION=local
