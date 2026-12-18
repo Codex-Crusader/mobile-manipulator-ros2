@@ -6,23 +6,30 @@ import time
 
 from ament_index_python.packages import get_package_share_directory
 from geometry_msgs.msg import PoseStamped
+from lifecycle_msgs.srv import GetState
 from mm_mission import names
+from mm_mission.services import call_service
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
+import rclpy
 from rclpy.parameter import Parameter
 import yaml
 
-# If the navigator asks Nav2 for its state before ROS discovery is complete, the answer can get
-# lost and the navigator waits forever.
-DISCOVERY_WAIT_S = 3.0
+CHECK_AGAIN_S = 1.0
 
 
 def make_navigator(node_name):
     """Make the Nav2 client in simulation time and wait until Nav2 is active."""
     navigator = BasicNavigator(node_name)
     navigator.set_parameters([Parameter('use_sim_time', value=True)])
-    time.sleep(DISCOVERY_WAIT_S)
     # AMCL gets the start position from nav2_params.yaml, so we only wait for Nav2.
-    navigator.waitUntilNav2Active(localizer='bt_navigator')
+    # We do not use waitUntilNav2Active(), because it can wait forever for a lost answer.
+    state = None
+    while rclpy.ok() and state != 'active':
+        answer = call_service(
+            navigator, GetState, '/bt_navigator/get_state', GetState.Request())
+        state = answer.current_state.label if answer else None
+        if state != 'active':
+            time.sleep(CHECK_AGAIN_S)
     return navigator
 
 
