@@ -64,11 +64,23 @@ Positions in `room.sdf` (`#6`, `#38`, `#39`). Nav uses home, the table, and the 
 |---|---|---|---|---|
 | Home | `home_zone` | `(0.0, 0.0)` | `1.3` × `1.3` square | Blue lines on the floor, no collision. The robot spawns here. |
 | Pickup table | `table` | `(-1.8, 1.8)` | `0.5` × `0.5` × `0.3` (H) | |
-| Red cube | `red_cube` | `(-1.8, 1.8)` | `0.04` cube | On the table, center at `z = 0.32` |
+| Red cube | `red_cube` | `(-1.65, 1.8)` | `0.04` cube | On the table, `0.10 m` from the edge on the room side, center at `z = 0.32`. At the table center the arm could not reach it (`#16`) |
 | Pickup zone | `pickup_zone` | `(-1.8, 1.8)` | `1.3` × `1.3` square | Yellow lines on the floor, no collision |
 | Drop-off zone | `dropoff_zone` | `(1.8, 1.8)` | `1.2` × `1.2` | Green, flat, no collision |
 | Obstacle 1 | `obstacle_1` | `(0.0, -1.0)` | `1.6` × `0.6` × `0.5` (H) | `0.45 m` from the robot at home |
 | Obstacle 2 | `obstacle_2` | `(1.8, -1.5)` | `0.8` × `0.8` × `0.5` (H) | |
+
+The places that the robot drives to with Nav2 (`#13`, `src/mm_navigation/config/places.yaml`):
+
+| Place | `(x, y)` in m | `yaw` in rad | Why |
+|---|---|---|---|
+| `home` | `(0.0, 0.0)` | `0.0` | The start position |
+| `pickup` | `(-0.8, 1.8)` | `3.1416` | `0.75 m` from the table edge, facing the cube. The camera does the last part (`#19`) |
+| `dropoff` | `(1.2, 1.8)` | `0.0` | At the edge of the zone, facing it. The arm puts the cube inside the zone |
+
+The map of the room from slam_toolbox (`#11`, `src/mm_navigation/maps/room.yaml`). The robot started at home, so the map uses the same coordinates as the table above:
+
+![Saved map of the room](images/room-map.png)
 
 ## 4. Camera-to-Cube Grasp Distance (`#19`)
 
@@ -82,22 +94,24 @@ The sketch shows the first plan (camera at `0.60 m`). These are the values after
 - Cube position at the final stop: `x = 0.45 m` in front of `base_link` (the arm reaches a cube from `0.35` to `0.50 m`). So the horizontal camera-to-cube distance is `d = 0.45 - 0.155 = 0.295 m`.
 - **Direct grasp distance (camera to cube, the depth value):** `sqrt(0.295^2 + 0.095^2) = 0.31 m`
 
-*(Issue `#19` uses `0.31 m` as the starting grasp-distance target and tunes it in Gazebo.)*
+**Final value, tuned in Gazebo (`#19`): `GRASP_DISTANCE_M = 0.29`.** The depth image gives the distance along the camera axis to the front face of the cube, not the direct distance to its center. With the robot at `x = 0.45 m` from the cube, the detector publishes `0.29 m`.
 
 ## 5. Arm Named Poses (`#14`)
 
 ![Arm named pose configurations and joint angle table](images/design-arm-poses.png)
 
-Joint angles in radians from the sketch:
+The sketch shows the first plan, and its shoulder signs move the arm backward. These are the final angles in radians, from `src/mm_moveit_config/config/mm_robot.srdf`:
 
 | Joint | `home` | `ready` | `grasp` | `carry` | `place` |
 |---|---:|---:|---:|---:|---:|
 | `turret_joint` | `0.00` | `0.00` | `0.00` | `0.00` | `0.00` |
-| `shoulder_joint` | `0.00` | `-0.35` | `-0.80` | `-0.50` | `-0.35` |
-| `elbow_joint` | `0.00` | `0.70` | `1.20` | `1.00` | `0.90` |
-| `wrist_joint` | `0.00` | `0.00` | `-0.30` | `0.00` | `0.10` |
+| `shoulder_joint` | `0.00` | `0.96` | `1.39` | `0.10` | `1.80` |
+| `elbow_joint` | `0.00` | `1.37` | `1.21` | `1.90` | `1.25` |
+| `wrist_joint` | `0.00` | `0.81` | `0.55` | `1.00` | `0.10` |
 | Gripper state | `closed` | `open` | `open` → `closed` | `closed` | `open` |
+| `gripper_link` x from `base_link` (m) | `0.10` | `0.45` | `0.45` | `0.32` | `0.36` |
+| `gripper_link` height above the floor (m) | `1.06` | `0.45` | `0.32` | `0.61` | `0.19` |
 
-> **Sign check (`#7`):** positive `shoulder_joint` and `elbow_joint` angles pitch the arm forward. With the negative shoulder angles in the table above, the arm swings backward and the gripper stays above `0.9 m`. A top-down grasp of the cube at `x = 0.45` (gripper at `z = 0.32`) is `turret 0.00`, `shoulder 1.39`, `elbow 1.21`, `wrist 0.55`. MoveIt (`#14`) sets the final poses.
+The arm cannot reach the floor in front of the chassis, so `place` drops the cube from about `0.17 m`. The friction of the fingers is enough to hold the cube (`#16`), so we do not use the DetachableJoint plugin.
 
 > **Sign note for Arm (`@Mandar444`) and MoveIt (`@Aayushhh4518`):** In `src/mm_description/urdf/arm.xacro`, `shoulder_joint`, `elbow_joint`, and `wrist_joint` rotate around `+Y` where positive angles pitch forward (`+X`). When configuring MoveIt named poses in `#14`, verify the `shoulder_joint` sign (`+` vs `-`) in RViz/MoveIt Setup Assistant against the arm's actual forward reach.

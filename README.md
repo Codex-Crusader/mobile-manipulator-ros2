@@ -2,7 +2,11 @@
 
 This is our end-term group project for IoT and Robotics (STET302, CO4). We design and simulate a four-wheel robot that carries a small arm with a two-finger gripper. In Gazebo, the robot finds a red cube, picks it up, carries it to a drop-off zone, puts it down, and drives back to its start position.
 
-The repository holds the plan and the task list. The team writes the code through the issues, one issue at a time.
+![The robot does the full task in Gazebo, at 4 times the real speed](docs/images/full-mission-8-steps.gif)
+
+One full run of the task, at 4 times the real speed. The robot backs away from the cube before it turns, so the cube stays in its place.
+
+The repository holds the plan, the code, the results, and the report. The team wrote the code through the issues, one issue at a time.
 
 <img src="docs/images/expected-robot.png" width="360" alt="The expected robot: a wheeled chassis, a vertical column, and an arm with a two-finger gripper">
 
@@ -38,12 +42,46 @@ We design the chassis, the arm column, and the sensor mounts ourselves. For whee
 - Home, pickup, and drop-off are three fixed positions on the map.
 - The arm moves only between named poses (home, ready, grasp, carry, place) that we make in the MoveIt Setup Assistant. We do no grasp planning.
 - The Gazebo DiffDrive plugin turns the four wheels. It listens on `/cmd_vel`, the same topic that the keyboard and Nav2 use.
-- If the cube slips out of the gripper in Gazebo, we attach it to the gripper with the Gazebo DetachableJoint plugin.
+- The friction of the two fingers holds the cube. We attach nothing to the gripper.
 - One Python node runs the steps of the task one after the other.
 
 The reasons for each choice, and what we do if a choice fails, are in [docs/PLAN.md](docs/PLAN.md).
 
-## Planned packages
+## Demo video and results
+
+- [Demo video](https://github.com/Codex-Crusader/mobile-manipulator-ros2/releases/download/v1.1/mobile-manipulator-demo.mp4): one full run, 2 minutes
+- [Results of the test runs](docs/results.md)
+- [Report](docs/report.md)
+
+The robot also avoids obstacles that are not on the map. Here, the LiDAR sees the yellow box, and Nav2 plans a new path around it (3 times the real speed):
+
+![The robot drives around an obstacle and around a box that is not on the map](docs/images/obstacle-demo.gif)
+
+## Run the full task
+
+Install the software with [docs/SETUP.md](docs/SETUP.md). Then build the workspace:
+
+```bash
+colcon build --symlink-install
+source install/setup.bash
+```
+
+Start Gazebo, Nav2, MoveIt, RViz, and the cube detector with one command. Wait about 20 seconds, until the terminal shows `Managed nodes are active` two times:
+
+```bash
+ros2 launch mm_mission bringup.launch.py
+```
+
+Run the mission in a second terminal:
+
+```bash
+source install/setup.bash
+ros2 run mm_mission mission
+```
+
+In RViz, "2D Goal Pose" sends the robot to a position. The small arrow at the left edge shows the MotionPlanning panel of MoveIt. If Nav2 does not start, stop the launch file with Ctrl+C and start it again.
+
+## Packages
 
 The repository root is the colcon workspace. The packages go in `src/`.
 
@@ -154,3 +192,5 @@ If Gazebo Sim opens to a black screen or loops on `Requesting list of world name
     export GZ_PARTITION=local
     export LIBGL_ALWAYS_SOFTWARE=1
     export QT_QPA_PLATFORM=xcb
+
+Use these variables only on WSL2. On a Linux laptop with an NVIDIA card, `LIBGL_ALWAYS_SOFTWARE=1` can crash Gazebo.

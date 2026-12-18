@@ -9,7 +9,7 @@
 
   Layout:
     Pickup table:       (-1.8,  1.8)
-    Red cube:           (-1.8,  1.8)
+    Red cube:           (-1.65, 1.8), 0.10 m from the table edge
     Pickup zone:        (-1.8,  1.8)
     Dropoff zone:       ( 1.8,  1.8)
     Obstacle 1:         ( 0.0, -1.0)
@@ -223,7 +223,7 @@
     <!-- RED CUBE: 40mm, 50g -->
 
     <model name="red_cube">
-      <pose>-1.8 1.8 0.32 0 0 0</pose>
+      <pose>-1.65 1.8 0.32 0 0 0</pose>
       <link name="link">
 
         <inertial>

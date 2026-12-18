@@ -59,9 +59,14 @@ The mission node (#21) calls these functions. Use exactly these names and argume
 
 | File | Function | Returns |
 |---|---|---|
+| `services.py` | `call_service(node, service_type, name, request)`: calls a service and repeats the call until there is an answer | the answer |
+| `navigation.py` | `make_navigator(node_name)`: makes the `BasicNavigator` in simulation time and waits until Nav2 is active | a `BasicNavigator` |
 | `navigation.py` | `go_to(navigator, place)`: `navigator` is a `BasicNavigator`, `place` is `'home'`, `'pickup'`, or `'dropoff'` | `True` when the robot arrives, `False` if Nav2 fails |
 | `approach.py` | `approach_cube(node)`: `node` is any rclpy node. The function makes its own subscriber and publisher on it | `True` when the cube is centered at the grasp distance, `False` if it cannot find the cube |
+| `approach.py` | `back_away(node, distance=0.35)`: drives straight back from the table, so that Nav2 and the arm have space | `True` when the robot moved back by `distance` |
+| `arm.py` | `make_robot(node_name)`: makes the `MoveItPy` object in simulation time | a `MoveItPy` object |
 | `arm.py` | `pick(robot)` and `place(robot)`: `robot` is a `MoveItPy` object | `True` when all the steps work, `False` at the first failed step |
+| `arm.py` | `end_program(success)`: ends the program with exit code 0 or 1. MoveItPy crashes at a normal exit | nothing |
 
 ## 3. ROS, Xacro, and Gazebo names
 

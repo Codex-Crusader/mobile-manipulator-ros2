@@ -41,7 +41,7 @@ Each choice is the simplest one that still meets the brief. The fallback is what
 | Arm control | gz_ros2_control with `arm_controller` and `gripper_controller` | MoveIt needs ros2_control. The Setup Assistant writes most of the controller file | None needed |
 | Gripper | Two prismatic finger joints, both in `gripper_controller` | No mimic joints, which often break in Gazebo | None needed |
 | Map | Drive with the keyboard once, save the map with slam_toolbox | Standard tutorial steps | Draw a simple map image by hand |
-| Navigation | Nav2 with default parameters, goals from `nav2_simple_commander` | Python, about 30 lines for three goals | Send goals by hand in RViz for the demo |
+| Navigation | Nav2 with default parameters, except the controller (Regulated Pure Pursuit) and the goal tolerance (0.10 m), goals from `nav2_simple_commander` | Python, about 30 lines for three goals | Send goals by hand in RViz for the demo |
 | Detection | OpenCV color threshold in HSV on the camera image, distance from the depth image | A first OpenCV tutorial does this | Place the cube at a known spot and skip detection for the final approach |
 | Approach | Turn and drive with `/cmd_vel` until the cube is centered and close | No Nav2 tuning near the table | Stop at a fixed pickup pose and trust it |
 | Arm motion | MoveIt with named poses only, called from `moveit_py` | No inverse kinematics problems with a 4-joint arm | Send the same joint positions straight to `arm_controller` |
