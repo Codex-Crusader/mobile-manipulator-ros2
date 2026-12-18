@@ -25,6 +25,7 @@ setup(
             'approach_test = mm_mission.approach_test:main',
             'cube_detector = mm_mission.cube_detector:main',
             'go_to_places = mm_mission.go_to_places:main',
+            'mission = mm_mission.mission:main',
             'pick_place_test = mm_mission.pick_place_test:main',
         ],
     },
