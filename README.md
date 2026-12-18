@@ -53,6 +53,10 @@ The reasons for each choice, and what we do if a choice fails, are in [docs/PLAN
 - [Results of the test runs](docs/results.md)
 - [Report](docs/report.md)
 
+The robot also avoids obstacles that are not on the map. Here, the LiDAR sees the yellow box, and Nav2 plans a new path around it (3 times the real speed):
+
+![The robot drives around an obstacle and around a box that is not on the map](docs/images/obstacle-demo.gif)
+
 ## Run the full task
 
 Install the software with [docs/SETUP.md](docs/SETUP.md). Then build the workspace:

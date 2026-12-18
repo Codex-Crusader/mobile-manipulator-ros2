@@ -36,6 +36,7 @@ We did six final runs of the full mission. 5 of 6 runs succeeded. One run stoppe
 | Issue | Test | Result |
 |---|---|---|
 | #12 | Five goals in the room | 5 of 5 reached |
+| #12 | Drive around obstacle 1 and back, with a box in the way that is not on the map | Both goals reached. Smallest gap: 0.48 m to the box, 0.24 m to obstacle 1 |
 | #13 | `go_to_places` three times in a row | 3 of 3 |
 | #15 | All arm and gripper poses in Gazebo with MoveIt | 8 of 8 |
 | #16 | Lift the cube and drive 1 m in 11 s | The cube stayed in the gripper |
@@ -50,5 +51,6 @@ We did six final runs of the full mission. 5 of 6 runs succeeded. One run stoppe
 
 - **Nav2 sometimes does not start when the laptop has a very high load.** This occurred in two tests with several simulations at the same time. It never occurred with one simulation. Stop the launch file and start it again.
 - **The position in the map is not exact.** After a drive, it differs from the real position by 0.05 to 0.3 m, because the wheels slip in turns: the robot turns around a point about 0.14 m in front of its center, and the odometry does not see this. The camera approach corrects this at the table. The drop-off zone is large enough.
+- **The robot can touch an obstacle or a wall in a narrow space.** This occurred in one test with a goal behind obstacle 2, where the free space is only 1.1 m wide. The cause is the position error above. The mission does not drive there.
 - **The arm cannot reach the floor.** The robot drops the cube from about 0.17 m, so the cube can roll a short distance.
 - **The launch file prints some error messages that do no harm.** Pull request #59 has the list.
