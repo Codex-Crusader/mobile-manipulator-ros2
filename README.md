@@ -2,7 +2,7 @@
 
 This is our end-term group project for IoT and Robotics (STET302, CO4). We design and simulate a four-wheel robot that carries a small arm with a two-finger gripper. In Gazebo, the robot finds a red cube, picks it up, carries it to a drop-off zone, puts it down, and drives back to its start position.
 
-The repository holds the plan and the task list. The team writes the code through the issues, one issue at a time.
+The repository holds the plan, the code, the results, and the report. The team wrote the code through the issues, one issue at a time.
 
 <img src="docs/images/expected-robot.png" width="360" alt="The expected robot: a wheeled chassis, a vertical column, and an arm with a two-finger gripper">
 
@@ -38,10 +38,18 @@ We design the chassis, the arm column, and the sensor mounts ourselves. For whee
 - Home, pickup, and drop-off are three fixed positions on the map.
 - The arm moves only between named poses (home, ready, grasp, carry, place) that we make in the MoveIt Setup Assistant. We do no grasp planning.
 - The Gazebo DiffDrive plugin turns the four wheels. It listens on `/cmd_vel`, the same topic that the keyboard and Nav2 use.
-- If the cube slips out of the gripper in Gazebo, we attach it to the gripper with the Gazebo DetachableJoint plugin.
+- The friction of the two fingers holds the cube. We attach nothing to the gripper.
 - One Python node runs the steps of the task one after the other.
 
 The reasons for each choice, and what we do if a choice fails, are in [docs/PLAN.md](docs/PLAN.md).
+
+## Demo video and results
+
+- [Demo video](https://github.com/Codex-Crusader/mobile-manipulator-ros2/releases/download/v1.0/mobile-manipulator-demo.mp4): one full run, 2 minutes
+- [Results of the test runs](docs/results.md)
+- [Report](docs/report.md)
+
+![The robot picks up the cube](docs/images/mission-pick.jpg)
 
 ## Run the full task
 
