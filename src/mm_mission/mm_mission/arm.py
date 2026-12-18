@@ -5,6 +5,7 @@ import sys
 import time
 
 from mm_mission import names
+from mm_mission.services import call_service
 from moveit.planning import MoveItPy, PlanRequestParameters
 from moveit_configs_utils import MoveItConfigsBuilder
 from rcl_interfaces.srv import SetParameters
@@ -32,11 +33,9 @@ def use_simulation_time(node_name):
     ("parameter 'qos_overrides./clock...' could not be set").
     """
     node = rclpy.create_node('simulation_time_setter')
-    client = node.create_client(SetParameters, f'/{node_name}/set_parameters')
-    client.wait_for_service()
     parameter = Parameter('use_sim_time', value=True).to_parameter_msg()
-    future = client.call_async(SetParameters.Request(parameters=[parameter]))
-    rclpy.spin_until_future_complete(node, future)
+    call_service(node, SetParameters, f'/{node_name}/set_parameters',
+                 SetParameters.Request(parameters=[parameter]))
     node.destroy_node()
     time.sleep(START_WAIT_S)
 
