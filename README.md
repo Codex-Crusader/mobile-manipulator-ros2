@@ -2,9 +2,9 @@
 
 This is our end-term group project for IoT and Robotics (STET302, CO4). We design and simulate a four-wheel robot that carries a small arm with a two-finger gripper. In Gazebo, the robot finds a red cube, picks it up, carries it to a drop-off zone, puts it down, and drives back to its start position.
 
-![The robot does the full task in Gazebo, at 4 times the real speed](docs/images/mission-demo.gif)
+![The robot does the full task in Gazebo, at 4 times the real speed](docs/images/full-mission-8-steps.gif)
 
-One full run of the task, at 4 times the real speed.
+One full run of the task, at 4 times the real speed. The robot backs away from the cube before it turns, so the cube stays in its place.
 
 The repository holds the plan, the code, the results, and the report. The team wrote the code through the issues, one issue at a time.
 
