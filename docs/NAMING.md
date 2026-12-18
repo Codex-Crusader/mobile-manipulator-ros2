@@ -59,6 +59,7 @@ The mission node (#21) calls these functions. Use exactly these names and argume
 
 | File | Function | Returns |
 |---|---|---|
+| `navigation.py` | `make_navigator(node_name)`: makes the `BasicNavigator` in simulation time and waits until Nav2 is active | a `BasicNavigator` |
 | `navigation.py` | `go_to(navigator, place)`: `navigator` is a `BasicNavigator`, `place` is `'home'`, `'pickup'`, or `'dropoff'` | `True` when the robot arrives, `False` if Nav2 fails |
 | `approach.py` | `approach_cube(node)`: `node` is any rclpy node. The function makes its own subscriber and publisher on it | `True` when the cube is centered at the grasp distance, `False` if it cannot find the cube |
 | `arm.py` | `pick(robot)` and `place(robot)`: `robot` is a `MoveItPy` object | `True` when all the steps work, `False` at the first failed step |
