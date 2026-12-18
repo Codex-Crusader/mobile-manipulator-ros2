@@ -70,6 +70,14 @@ Positions in `room.sdf` (`#6`, `#38`, `#39`). Nav uses home, the table, and the 
 | Obstacle 1 | `obstacle_1` | `(0.0, -1.0)` | `1.6` × `0.6` × `0.5` (H) | `0.45 m` from the robot at home |
 | Obstacle 2 | `obstacle_2` | `(1.8, -1.5)` | `0.8` × `0.8` × `0.5` (H) | |
 
+The places that the robot drives to with Nav2 (`#13`, `src/mm_navigation/config/places.yaml`):
+
+| Place | `(x, y)` in m | `yaw` in rad | Why |
+|---|---|---|---|
+| `home` | `(0.0, 0.0)` | `0.0` | The start position |
+| `pickup` | `(-0.8, 1.8)` | `3.1416` | `0.75 m` from the table edge, facing the cube. The camera does the last part (`#19`) |
+| `dropoff` | `(1.2, 1.8)` | `0.0` | At the edge of the zone, facing it. The arm puts the cube inside the zone |
+
 The map of the room from slam_toolbox (`#11`, `src/mm_navigation/maps/room.yaml`). The robot started at home, so the map uses the same coordinates as the table above:
 
 ![Saved map of the room](images/room-map.png)

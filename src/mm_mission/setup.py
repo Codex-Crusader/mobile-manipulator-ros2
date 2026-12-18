@@ -21,6 +21,7 @@ setup(
     license='Apache-2.0',
     entry_points={
         'console_scripts': [
+            'go_to_places = mm_mission.go_to_places:main',
         ],
     },
 )
