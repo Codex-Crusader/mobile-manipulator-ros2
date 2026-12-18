@@ -181,6 +181,7 @@ mindmap
 - [docs/PLAN.md](docs/PLAN.md): the project plan, the design choices, the phases, and the risks.
 - [docs/SETUP.md](docs/SETUP.md): how to install Ubuntu 24.04, ROS 2 Jazzy, and Gazebo Harmonic.
 - [CONTRIBUTING.md](CONTRIBUTING.md): roles, review buddies, the branch and pull request steps, and the rules for credit.
+- [src/README.md](src/README.md): what each package and each file does, and where to find it.
 - [docs/NAMING.md](docs/NAMING.md): who owns which file, how to name things, and what to tell an AI agent.
 - [docs/assignment.md](docs/assignment.md): the assignment brief as text.
 
