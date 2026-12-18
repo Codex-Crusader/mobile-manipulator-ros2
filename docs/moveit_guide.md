@@ -16,7 +16,7 @@ Select the planning group and goal state, then click **Plan & Execute**:
 - **gripper:** `open`, `closed`
 
 ## Launching Side by Side (WSL2)
-Ensure these environment variables are set (or run `./scripts/check_env.sh`):
+Ensure these environment variables are set:
 
     export GZ_IP=127.0.0.1
     export GZ_PARTITION=local
