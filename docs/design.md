@@ -94,7 +94,7 @@ The sketch shows the first plan (camera at `0.60 m`). These are the values after
 - Cube position at the final stop: `x = 0.45 m` in front of `base_link` (the arm reaches a cube from `0.35` to `0.50 m`). So the horizontal camera-to-cube distance is `d = 0.45 - 0.155 = 0.295 m`.
 - **Direct grasp distance (camera to cube, the depth value):** `sqrt(0.295^2 + 0.095^2) = 0.31 m`
 
-*(Issue `#19` uses `0.31 m` as the starting grasp-distance target and tunes it in Gazebo.)*
+**Final value, tuned in Gazebo (`#19`): `GRASP_DISTANCE_M = 0.29`.** The depth image gives the distance along the camera axis to the front face of the cube, not the direct distance to its center. With the robot at `x = 0.45 m` from the cube, the detector publishes `0.29 m`.
 
 ## 5. Arm Named Poses (`#14`)
 

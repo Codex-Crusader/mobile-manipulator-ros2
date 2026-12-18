@@ -21,6 +21,7 @@ setup(
     license='Apache-2.0',
     entry_points={
         'console_scripts': [
+            'approach_test = mm_mission.approach_test:main',
             'cube_detector = mm_mission.cube_detector:main',
             'go_to_places = mm_mission.go_to_places:main',
         ],
