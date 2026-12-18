@@ -183,3 +183,14 @@ mindmap
 - [CONTRIBUTING.md](CONTRIBUTING.md): roles, review buddies, the branch and pull request steps, and the rules for credit.
 - [docs/NAMING.md](docs/NAMING.md): who owns which file, how to name things, and what to tell an AI agent.
 - [docs/assignment.md](docs/assignment.md): the assignment brief as text.
+
+## WSL2 / Gazebo Harmonic Troubleshooting
+
+If Gazebo Sim opens to a black screen or loops on `Requesting list of world names`, export these variables before launching (or add them to `~/.bashrc`):
+
+    export GZ_IP=127.0.0.1
+    export GZ_PARTITION=local
+    export LIBGL_ALWAYS_SOFTWARE=1
+    export QT_QPA_PLATFORM=xcb
+
+Use these variables only on WSL2. On a Linux laptop with an NVIDIA card, `LIBGL_ALWAYS_SOFTWARE=1` can crash Gazebo.
