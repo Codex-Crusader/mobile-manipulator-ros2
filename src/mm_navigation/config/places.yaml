@@ -1,0 +1,6 @@
+# Places on the map, in the map frame. x and y in meters, yaw in radians.
+home:    {x: 0.0, y: 0.0, yaw: 0.0}
+# 0.75 m from the table edge, facing the table. The camera does the rest (#19).
+pickup:  {x: -0.8, y: 1.8, yaw: 3.1416}
+# At the west edge of the green zone, facing it. The arm reaches 0.36 m forward.
+dropoff: {x: 1.2, y: 1.8, yaw: 0.0}
