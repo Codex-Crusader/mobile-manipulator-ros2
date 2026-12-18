@@ -1,0 +1,9 @@
+# Default initial positions for mm_robot's ros2_control fake system
+
+initial_positions:
+  elbow_joint: 0.0
+  left_finger_joint: 0.0
+  right_finger_joint: 0.0
+  shoulder_joint: 0.0
+  turret_joint: 0.0
+  wrist_joint: 0.0

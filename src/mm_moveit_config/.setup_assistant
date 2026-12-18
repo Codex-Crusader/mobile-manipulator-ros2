@@ -1,0 +1,11 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: mm_description
+    relative_path: urdf/robot.urdf.xacro
+    xacro_args: ""
+  srdf:
+    relative_path: config/mm_robot.srdf
+  CONFIG:
+    author_name: Aayush Patil
+    author_email: aayushhh425@gmail.com
+    generated_timestamp: 1797604661
